@@ -1,0 +1,31 @@
+[package]
+name = "aivory-mac"
+version = "0.1.0"
+description = "Aivory desktop shell for macOS"
+edition = "2021"
+
+[lib]
+name = "aivory_mac_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+
+# Fn/Globe never reaches a web page. On macOS the shell watches only the Fn
+# modifier flag (not keystrokes) and forwards it to the dashboard.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSGeometry", "objc2-core-foundation"] }
+block2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSEvent", "block2"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
