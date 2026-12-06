@@ -390,6 +390,7 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 // Identifies the calling dashboard user (shared-secret authenticated); see lib/callerAuth.js.
 app.use(require('./lib/callerAuth').callerAuth());
+const { newJobId, canReadJob } = require('./lib/jobAccess');
 
 // ============================================================================
 // GLOBAL API ROUTE NORMALIZER (Antigravity Hotfix)
@@ -1885,6 +1886,7 @@ app.post('/blueprint/generate/async', async (req, res) => {
     // text-fallback parsing) without the client needing to resend it on every
     // poll — see lib/blueprintGeneration.ts on the frontend.
     const job = await blueprintQueue.add('generate', { messages, diagnostic, callerUserId: req.callerUserId }, {
+      jobId: newJobId(), // unguessable (lib/jobAccess.js), not the queue counter
       // OpenRouter can transiently reset/timeout a long blueprint completion;
       // do not turn one provider/network blip into a permanent user failure.
       attempts: 2,
@@ -1903,7 +1905,7 @@ app.post('/blueprint/generate/async', async (req, res) => {
 app.get('/blueprint/result/:jobId', async (req, res) => {
   try {
     const job = await blueprintQueue.getJob(req.params.jobId);
-    if (!job) return res.status(404).json({ error: true, message: 'Job not found' });
+    if (!job || !canReadJob(job, req.callerUserId)) return res.status(404).json({ error: true, message: 'Job not found' });
     const state = await job.getState();
     if (state === 'completed') {
       return res.json({ status: 'completed', result: { ...job.returnvalue, diagnostic: job.data.diagnostic } });
@@ -1936,6 +1938,7 @@ app.post('/roadmap/generate/async', async (req, res) => {
       return res.status(400).json({ error: true, message: 'messages array required' });
     }
     const job = await roadmapQueue.add('generate', { messages, context, callerUserId: req.callerUserId }, {
+      jobId: newJobId(), // unguessable (lib/jobAccess.js), not the queue counter
       attempts: 2,
       backoff: { type: 'exponential', delay: 5000 },
       removeOnComplete: { age: 3600 },
@@ -1952,7 +1955,7 @@ app.post('/roadmap/generate/async', async (req, res) => {
 app.get('/roadmap/result/:jobId', async (req, res) => {
   try {
     const job = await roadmapQueue.getJob(req.params.jobId);
-    if (!job) return res.status(404).json({ error: true, message: 'Job not found' });
+    if (!job || !canReadJob(job, req.callerUserId)) return res.status(404).json({ error: true, message: 'Job not found' });
     const state = await job.getState();
     if (state === 'completed') {
       return res.json({ status: 'completed', result: { ...job.returnvalue, context: job.data.context } });
@@ -2391,6 +2394,7 @@ app.post('/diagnostics/run/async', async (req, res) => {
     const payload = phases || diagnostic_payload;
     if (!payload) return res.status(400).json({ error: true, message: 'Missing required field: phases' });
     const job = await diagnosticQueue.add('deep', { payload, callerUserId: req.callerUserId }, {
+      jobId: newJobId(), // unguessable (lib/jobAccess.js), not the queue counter
       // Was attempts:1 (no retry at all) — a transient provider blip on this
       // path used to be a permanent user-facing failure with no automatic
       // recovery, unlike blueprint generation which already retries once.
@@ -2410,7 +2414,7 @@ app.post('/diagnostics/run/async', async (req, res) => {
 app.get('/diagnostics/result/:jobId', async (req, res) => {
   try {
     const job = await diagnosticQueue.getJob(req.params.jobId);
-    if (!job) return res.status(404).json({ error: true, message: 'Job not found' });
+    if (!job || !canReadJob(job, req.callerUserId)) return res.status(404).json({ error: true, message: 'Job not found' });
     const state = await job.getState();
     if (state === 'completed') return res.json({ status: 'completed', result: job.returnvalue });
     if (state === 'failed') return res.status(502).json({ status: 'failed', error: true, message: job.failedReason || 'Diagnostic failed. Please try again.' });
