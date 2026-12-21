@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "approval",
+  "description": "The small approval panel that floats over the desktop. It is local (never a remote page) and may only decide or close itself.",
+  "windows": ["approval-*"],
+  "permissions": ["allow-approval-decide", "allow-approval-close"]
+}

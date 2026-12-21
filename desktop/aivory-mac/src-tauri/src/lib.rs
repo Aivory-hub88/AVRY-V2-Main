@@ -6,6 +6,7 @@ use tauri_plugin_opener::OpenerExt;
 
 #[cfg(target_os = "macos")]
 mod dialogs;
+mod push;
 
 const DEFAULT_URL: &str = "https://aivory.uk/dashboard";
 
@@ -51,6 +52,10 @@ const TITLEBAR_JS: &str = r#"
   else document.addEventListener('DOMContentLoaded', add);
 })();
 "#;
+
+/// Marks this as the Mac app. The dashboard keeps `window.__AIVORY_APP__` for the phone layout, so the
+/// Mac app has its own marker; notifications use it to tell the backend which app to push to.
+const DESKTOP_JS: &str = "window.__AIVORY_DESKTOP__ = window.__AIVORY_DESKTOP__ || { platform: 'macos' };";
 
 /// Hosts that stay inside the app window. Everything else opens in the system browser.
 fn is_internal(host: &str) -> bool {
@@ -127,6 +132,7 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        .invoke_handler(tauri::generate_handler![push::push_enable, push::approval_decide, push::approval_close])
         .setup(|app| {
             let target = std::env::var("AIVORY_URL").unwrap_or_else(|_| DEFAULT_URL.to_string());
             let url: tauri::Url = target.parse().expect("AIVORY_URL must be a valid URL");
@@ -146,6 +152,7 @@ pub fn run() {
                 // Tauri's own file-drop handler swallows HTML5 drag-and-drop in the webview
                 // (workflow node palette, CRM and database boards).
                 .disable_drag_drop_handler()
+                .initialization_script(DESKTOP_JS)
                 .initialization_script(DRAG_JS)
                 .initialization_script(TITLEBAR_JS)
                 .on_navigation(move |u| {
@@ -199,6 +206,7 @@ pub fn run() {
             window.with_webview(|w| unsafe { dialogs::install(w.inner()) })?;
             #[cfg(target_os = "macos")]
             watch_fn_key(app.handle().clone());
+            push::init(app.handle());
             Ok(())
         })
         .run(tauri::generate_context!())
