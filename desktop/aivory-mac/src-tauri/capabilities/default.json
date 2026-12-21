@@ -1,13 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Local shell plus the Aivory dashboard, which may only drag and zoom the window.",
+  "description": "Local shell plus the Aivory dashboard, which may drag and zoom the window and switch notifications on.",
   "windows": ["main"],
   "remote": {
     "urls": ["https://aivory.uk/*", "https://*.aivory.uk/*", "http://localhost:9000/*"]
   },
   "permissions": [
     "core:window:allow-start-dragging",
-    "core:window:allow-internal-toggle-maximize"
+    "core:window:allow-internal-toggle-maximize",
+    "allow-push-enable"
   ]
 }
