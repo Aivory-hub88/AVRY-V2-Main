@@ -6,6 +6,7 @@
   "build": { "frontendDist": "../dist" },
   "app": {
     "windows": [],
+    "macOSPrivateApi": true,
     "security": { "csp": null }
   },
   "bundle": {

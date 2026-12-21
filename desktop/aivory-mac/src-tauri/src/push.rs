@@ -102,6 +102,101 @@ fn open_url(raw: &str) {
     let _ = window.set_focus();
 }
 
+/// The approval id of the panel on screen, so one push that reaches the app twice shows one panel.
+static PANEL_ID: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+static PANEL_SEQ: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// What the approval panel shows and needs to decide.
+pub struct Approval {
+    pub title: String,
+    pub body: String,
+    pub id: String,
+    pub token: String,
+}
+
+/// A small glass panel at the top right of the screen with Deny and Approve, shown over whatever the
+/// user is doing. It is the Mac counterpart of the iPhone's Live Activity card.
+pub fn show_approval(a: Approval) {
+    if !valid_approval_id(&a.id) || a.token.is_empty() {
+        return;
+    }
+    let Some(app) = APP.get() else { return };
+    {
+        let mut current = PANEL_ID.lock().unwrap_or_else(|e| e.into_inner());
+        if current.as_deref() == Some(a.id.as_str()) {
+            return;
+        }
+        *current = Some(a.id.clone());
+    }
+    let handle = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        for (label, window) in handle.webview_windows() {
+            if label.starts_with("approval-") {
+                let _ = window.destroy();
+            }
+        }
+        let label = format!("approval-{}", PANEL_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed));
+        let data = serde_json::json!({ "title": a.title, "body": a.body, "id": a.id, "token": a.token });
+        let (width, height) = (380.0_f64, 132.0_f64);
+        let mut builder = tauri::WebviewWindowBuilder::new(&handle, &label, tauri::WebviewUrl::App("approval.html".into()))
+            .title("Aivory approval")
+            .inner_size(width, height)
+            .decorations(false)
+            .transparent(true)
+            .always_on_top(true)
+            .resizable(false)
+            .skip_taskbar(true)
+            .shadow(true)
+            .focused(false)
+            .accept_first_mouse(true)
+            .visible_on_all_workspaces(true)
+            .effects(tauri::utils::config::WindowEffectsConfig {
+                effects: vec![tauri::utils::WindowEffect::HudWindow],
+                state: None,
+                radius: Some(20.0),
+                color: None,
+                interactive: false,
+            })
+            .initialization_script(format!("window.__APPROVAL__ = {data};"));
+        if let Ok(Some(monitor)) = handle.primary_monitor() {
+            let size = monitor.size().to_logical::<f64>(monitor.scale_factor());
+            builder = builder.position((size.width - width - 14.0).max(0.0), 38.0);
+        }
+        if let Err(err) = builder.build() {
+            eprintln!("approval panel: {err}");
+        }
+    });
+}
+
+/// Approve or deny from the panel. The answer (HTTP status, or 0 for no connection) goes back to the
+/// panel as `window.__decided(status)`.
+#[tauri::command]
+pub fn approval_decide(window: tauri::WebviewWindow, decision: String, approval_id: String, token: String) -> Result<(), String> {
+    if (decision != "approve" && decision != "deny") || !valid_approval_id(&approval_id) || token.is_empty() {
+        return Err("invalid approval".into());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        unsafe {
+            mac::post_decision(&decision, &approval_id, &token, move |status| {
+                let _ = window.eval(&format!("window.__decided({status})"));
+            });
+        }
+        Ok(())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = window;
+        Err("approvals are only available in the Mac app".into())
+    }
+}
+
+#[tauri::command]
+pub fn approval_close(window: tauri::WebviewWindow) {
+    *PANEL_ID.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    let _ = window.destroy();
+}
+
 pub fn init(app: &AppHandle) {
     let _ = APP.set(app.clone());
     #[cfg(target_os = "macos")]
@@ -127,7 +222,7 @@ pub fn push_enable(app: AppHandle) -> Result<(), String> {
 
 #[cfg(target_os = "macos")]
 mod mac {
-    use super::{emit, environment, hex, open_url};
+    use super::{emit, environment, hex, open_url, show_approval, Approval};
     use block2::{Block, RcBlock};
     use objc2::ffi::{class_replaceMethod, sel_registerName};
     use objc2::runtime::{AnyClass, AnyObject, Bool, Imp, Sel};
@@ -171,16 +266,65 @@ mod mac {
         _this: *mut AnyObject,
         _cmd: Sel,
         _center: *mut AnyObject,
-        _notification: *mut AnyObject,
+        notification: *mut AnyObject,
         completion_handler: *mut AnyObject,
     ) {
         unsafe {
+            // The app is in front: an approval gets the floating panel instead of a banner.
+            let request: *mut AnyObject = msg_send![notification, request];
+            let content: *mut AnyObject = msg_send![request, content];
+            let user_info: *mut AnyObject = msg_send![content, userInfo];
+            let category = string_of(msg_send![content, categoryIdentifier]);
+            let panel = category.as_deref() == Some("APPROVAL")
+                && match (dict_string(user_info, "approval_id"), dict_string(user_info, "action_token")) {
+                    (Some(id), Some(token)) => {
+                        show_approval(Approval {
+                            title: string_of(msg_send![content, title]).unwrap_or_default(),
+                            body: string_of(msg_send![content, body]).unwrap_or_default(),
+                            id,
+                            token,
+                        });
+                        true
+                    }
+                    _ => false,
+                };
             if !completion_handler.is_null() {
                 // UNNotificationPresentationOptionBanner (16) | List (8) | Sound (2)
+                let options: usize = if panel { 8 } else { 16 | 8 | 2 };
                 let block = &*(completion_handler as *const Block<dyn Fn(usize)>);
-                block.call((16 | 8 | 2,));
+                block.call((options,));
             }
         }
+    }
+
+    /// A remote notification reaches a running app that is not in front: it also gets the panel.
+    extern "C" fn did_receive_remote(_this: *mut AnyObject, _cmd: Sel, _app: *mut AnyObject, user_info: *mut AnyObject) {
+        unsafe {
+            let aps = dict_object(user_info, "aps");
+            if string_of_opt(dict_string(aps, "category")).as_deref() != Some("APPROVAL") {
+                return;
+            }
+            let (Some(id), Some(token)) = (dict_string(user_info, "approval_id"), dict_string(user_info, "action_token")) else { return };
+            let alert = dict_object(aps, "alert");
+            let is_dict: Bool = if alert.is_null() { Bool::NO } else { msg_send![alert, isKindOfClass: class!(NSDictionary)] };
+            let (title, body) = if is_dict.as_bool() {
+                (dict_string(alert, "title").unwrap_or_default(), dict_string(alert, "body").unwrap_or_default())
+            } else {
+                (String::new(), string_of(alert).unwrap_or_default())
+            };
+            show_approval(Approval { title: if title.is_empty() { "Approval needed".into() } else { title }, body, id, token });
+        }
+    }
+
+    fn string_of_opt(s: Option<String>) -> Option<String> {
+        s
+    }
+
+    unsafe fn dict_object(dict: *mut AnyObject, key: &str) -> *mut AnyObject {
+        if dict.is_null() {
+            return std::ptr::null_mut();
+        }
+        msg_send![dict, objectForKey: ns(key)]
     }
 
     extern "C" fn did_receive_response(
@@ -250,9 +394,9 @@ mod mac {
         let _: () = msg_send![center, addNotificationRequest: request, withCompletionHandler: std::ptr::null_mut::<AnyObject>()];
     }
 
-    /// POST the decision to the backend with the token that came in the push. `completion` (the
-    /// notification's completion handler, as an address) is called when the request finishes.
-    unsafe fn decide(decision: &str, approval_id: &str, token: &str, completion: usize) {
+    /// POST the decision to the backend with the token that came in the push. `on_done` gets the HTTP
+    /// status (0 when there was no answer).
+    pub unsafe fn post_decision(decision: &str, approval_id: &str, token: &str, on_done: impl Fn(isize) + 'static) {
         let body = serde_json::json!({ "decision": decision, "token": token }).to_string();
         let url: *mut AnyObject = msg_send![class!(NSURL), URLWithString: ns(&format!("{}/api/v1/push/approvals/{approval_id}/decide", super::BACKEND_URL))];
         let request: *mut AnyObject = msg_send![class!(NSMutableURLRequest), requestWithURL: url];
@@ -261,9 +405,21 @@ mod mac {
         let _: () = msg_send![request, setTimeoutInterval: 20.0f64];
         let data: *mut AnyObject = msg_send![class!(NSData), dataWithBytes: body.as_ptr() as *const c_void, length: body.len()];
         let _: () = msg_send![request, setHTTPBody: data];
-        let verb = if decision == "approve" { "Approved" } else { "Denied" };
         let done = RcBlock::new(move |_data: *mut AnyObject, resp: *mut AnyObject, err: *mut AnyObject| {
             let status: isize = if resp.is_null() || !err.is_null() { 0 } else { msg_send![resp, statusCode] };
+            on_done(status);
+        });
+        let session: *mut AnyObject = msg_send![class!(NSURLSession), sharedSession];
+        let task: *mut AnyObject = msg_send![session, dataTaskWithRequest: request, completionHandler: &*done];
+        let _: () = msg_send![task, resume];
+        std::mem::forget(done);
+    }
+
+    /// The Approve / Deny buttons on the notification itself: decide, say how it went, then let the
+    /// notification go (`completion` is its completion handler, as an address).
+    unsafe fn decide(decision: &str, approval_id: &str, token: &str, completion: usize) {
+        let verb = if decision == "approve" { "Approved" } else { "Denied" };
+        post_decision(decision, approval_id, token, move |status| {
             let (title, text) = match status {
                 200..=299 => (verb, "Done. The agent will carry on."),
                 403 => ("Couldn’t decide", "This notification expired. Open Aivory to decide."),
@@ -276,10 +432,6 @@ mod mac {
                 block.call(());
             }
         });
-        let session: *mut AnyObject = msg_send![class!(NSURLSession), sharedSession];
-        let task: *mut AnyObject = msg_send![session, dataTaskWithRequest: request, completionHandler: &*done];
-        let _: () = msg_send![task, resume];
-        std::mem::forget(done);
     }
 
     /// The category the backend names in `aps.category`: Approve and Deny sit on the notification itself.
@@ -320,6 +472,7 @@ mod mac {
             };
             add(c"application:didRegisterForRemoteNotificationsWithDeviceToken:", did_register);
             add(c"application:didFailToRegisterForRemoteNotificationsWithError:", did_fail);
+            add(c"application:didReceiveRemoteNotification:", did_receive_remote);
             add_un(c"userNotificationCenter:willPresentNotification:withCompletionHandler:", will_present);
             add_un(c"userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:", did_receive_response);
 

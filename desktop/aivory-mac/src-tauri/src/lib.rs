@@ -132,7 +132,7 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_window_state::Builder::default().build())
-        .invoke_handler(tauri::generate_handler![push::push_enable])
+        .invoke_handler(tauri::generate_handler![push::push_enable, push::approval_decide, push::approval_close])
         .setup(|app| {
             let target = std::env::var("AIVORY_URL").unwrap_or_else(|_| DEFAULT_URL.to_string());
             let url: tauri::Url = target.parse().expect("AIVORY_URL must be a valid URL");
