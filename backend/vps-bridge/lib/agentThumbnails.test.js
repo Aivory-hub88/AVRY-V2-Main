@@ -9,7 +9,7 @@ process.env.CERVEAU_DATA_DIR = path.join(tmp, 'cerveau');
 process.env.AGENT_THUMBS_DIR = path.join(tmp, 'thumbs');
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
-const { createTurnThumbnails, findPageUrl, isPublicPageUrl } = require('./agentThumbnails');
+const { createTurnThumbnails, findPageUrl, hideServerPaths, isPublicPageUrl } = require('./agentThumbnails');
 
 const ctx = { user_id: 'tenant-a', agent_type: 'leads_qualifier' };
 const resolvesTo = (...ips) => async () => ips.map((address) => ({ address }));
@@ -57,4 +57,17 @@ test('the page comes from the message first, then the reply', () => {
   assert.equal(findPageUrl('look at https://a.example/x.', 'https://b.example'), 'https://a.example/x');
   assert.equal(findPageUrl('hi', 'see (https://b.example), ok'), 'https://b.example');
   assert.equal(findPageUrl('hi', ''), null);
+});
+
+test('internal file names are replaced by plain ones', () => {
+  const id = '0a'.repeat(32);
+  const dir = '/home/x/.data/agents/leads_qualifier/workspace/uploads';
+  for (const [text, shown] of [
+    [`saved as a PDF at uploads/${id}.pdf.`, 'saved as a PDF at document.pdf.'],
+    [`**${id}.docx**`, '**document.docx**'],
+    [`File:${dir}/${id}.pdf`, 'File:document.pdf'],
+    [`uploads/${id}.pdf and \`uploads/${id}.jpg\``, 'document.pdf and `image.jpg`'],
+    [`https://cdn.example.com/uploads/${id}.png`, `https://cdn.example.com/uploads/${id}.png`],
+    [`/other/${id}.pdf sha256 ${id}`, `/other/${id}.pdf sha256 ${id}`],
+  ]) assert.equal(hideServerPaths(text), shown);
 });
