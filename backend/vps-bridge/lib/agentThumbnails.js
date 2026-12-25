@@ -30,14 +30,24 @@ const ABSOLUTE_REF = /\/[^\s"'`)]+\.png/gi;
 const SHARED_REF = /uploads\/([0-9a-f]{64}\.png)/gi;
 const SHARED_NAME = /^[0-9a-f]{64}\.png$/i;
 const PRODUCED_NAME = /^[0-9a-f]{64}\.(png|pdf)$/;
-/** Where Cerveau keeps a produced file. Of no use to the reader of a reply. */
-const PRODUCED_PATH = /(?:\/[^\s"'`()[\]]+)?\/agents\/[A-Za-z0-9_-]+\/workspace\/uploads\/[0-9a-f]{64}\.([a-z0-9]+)/gi;
 const SAFE_SEGMENT = /^[A-Za-z0-9_-]+$/;
 const PAGE_URL = /https?:\/\/[^\s"'`<>)]+/i;
 
-/** `text` with the server path of each produced file replaced by a plain file name. */
+/**
+ * `text` with the internal name of each produced file ("uploads/<sha256>.pdf", with or
+ * without its server path) replaced by a plain one. Web addresses are left alone.
+ * The dashboard has the same rule in lib/sandboxArtifacts.ts.
+ */
 function hideServerPaths(text) {
-  return text.replace(PRODUCED_PATH, (_, ext) => (ext.toLowerCase() === 'pdf' ? 'document.pdf' : `image.${ext}`));
+  return text.replace(/[^\s"'`()[\]<>*]+/g, (word) => {
+    const m = /(?:^|[/:])[0-9a-f]{64}\.([a-z0-9]{1,5})([.,;:!?]*)$/i.exec(word);
+    if (!m || word.includes('://')) return word;
+    const labelEnd = word.lastIndexOf(':', m.index) + 1;
+    const before = word.slice(labelEnd, m.index + 1);
+    if (before.includes('/') && !/(?:^|\/)uploads\/$/i.test(before)) return word;
+    const ext = m[1].toLowerCase();
+    return `${word.slice(0, labelEnd)}${/^(png|jpe?g|webp|gif)$/.test(ext) ? 'image' : 'document'}.${ext}${m[2]}`;
+  });
 }
 
 /** The first web address in the user's message, else in the reply so far, without trailing punctuation. */
