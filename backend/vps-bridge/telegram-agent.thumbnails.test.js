@@ -36,12 +36,16 @@ const chunk = (content) => ({ type: 'chunk', content });
 const tool = (name) => ({ type: 'tool', name, status: 'done' });
 
 /** Runs one streamed turn; `during` runs while the agent is working. Returns the contents of the pictures shown. */
-async function streamedPictures(t, frames, { during = () => {}, message = 'hi' } = {}) {
+async function streamedPictures(t, frames, opts) {
+  return pictures(await streamed(t, frames, opts));
+}
+
+async function streamed(t, frames, { during = () => {}, message = 'hi', files, as = ctx } = {}) {
   t.mock.method(globalThis, 'fetch', async () => ({
     ok: true,
     body: Readable.from((async function* () {
       during();
-      for (const f of [...frames, { type: 'done' }]) yield Buffer.from(`data: ${JSON.stringify(f)}\n\n`);
+      for (const f of [...frames, { type: 'done', files }]) yield Buffer.from(`data: ${JSON.stringify(f)}\n\n`);
     })()),
   }));
   let out = '';
@@ -49,8 +53,8 @@ async function streamedPictures(t, frames, { during = () => {}, message = 'hi' }
     status() { return res; }, setHeader() {}, flushHeaders() {}, on() {},
     write(c) { out += c; return true; }, end() { res.writableEnded = true; },
   };
-  assert.equal(await streamCerveau(ctx, message, res), true);
-  return pictures(out);
+  assert.equal(await streamCerveau(as, message, res), true);
+  return out;
 }
 
 const pictures = (text) => [...text.matchAll(/thumbnails\/([0-9a-f-]{36})/g)]
@@ -93,4 +97,55 @@ test('the turn\'s own screenshots are shown once each', async (t) => {
   };
   const reply = `See uploads/${hash('a')} and ${path.join(SHARED, hash('a'))}`;
   assert.deepEqual((await streamedPictures(t, [chunk(reply)], { during })).sort(), ['named in the reply', 'own folder']);
+});
+
+const consoleCtx = { ...ctx, channel: 'console' };
+const pdf = (c) => `${c.repeat(64)}.pdf`;
+const downloads = (text) => [...text.matchAll(/artifacts\/([0-9a-f-]{36})/g)].map((m) => m[1]);
+const ownedBy = (user, id) => path.join(process.env.AGENT_THUMBS_DIR, 'files', user, `${id}.pdf`);
+
+test('a screenshot identical to an older one is still shown', async (t) => {
+  const file = put(path.join(SHARED, hash('d')), 'same page', anHourAgo);
+  const files = [{ path: file, mime: 'image/png', filename: 'upload.png' }];
+  assert.deepEqual(await streamedPictures(t, [chunk('Done.')], { files }), ['same page']);
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => ({ response: 'Done.', files }) }));
+  assert.deepEqual(pictures((await callCerveau(ctx, 'hi')).reply), ['same page']);
+});
+
+test('a PDF is offered once, in its owner\'s folder, without its server path', async (t) => {
+  const file = put(path.join(SHARED, pdf('e')), 'pdf bytes', anHourAgo);
+  const files = [{ path: file, mime: 'application/pdf', filename: 'current-page.pdf' }];
+  const out = await streamed(t, [chunk('Done.')], { files: [...files, ...files], as: consoleCtx });
+  const [id, ...more] = downloads(out);
+  assert.equal(more.length, 0);
+  assert.equal(fs.readFileSync(ownedBy('tenant-a', id), 'utf8'), 'pdf bytes');
+  assert.ok(!out.includes(root));
+
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => ({ response: `Saved to ${file}.`, files }) }));
+  const { reply } = await callCerveau(consoleCtx, 'hi');
+  assert.match(reply, /^Saved to document\.pdf\.\n/);
+  assert.equal(downloads(reply).length, 1);
+});
+
+test('a PDF gets no link outside the Console', async (t) => {
+  const file = put(path.join(SHARED, pdf('e')), 'pdf bytes');
+  assert.deepEqual(downloads(await streamed(t, [chunk('Done.')], { files: [{ path: file }] })), []);
+});
+
+test('only produced files inside an agent\'s upload folder can be listed', async (t) => {
+  const outside = put(path.join(root, 'secrets', pdf('f')), 'secret');
+  const otherTenant = put(tenantFile('tenant-b', pdf('f')), 'tenant B');
+  const wrongName = put(path.join(SHARED, 'config.pdf'), 'secret');
+  const link = path.join(SHARED, pdf('a'));
+  fs.symlinkSync(outside, link);
+  const files = [outside, otherTenant, wrongName, link, `${SHARED}/../../../../secrets/${pdf('f')}`, '/gone.pdf', 7]
+    .map((p) => ({ path: p })).concat([null]);
+  const out = await streamed(t, [chunk('Done.')], { files, as: consoleCtx });
+  assert.deepEqual([...downloads(out), ...pictures(out)], []);
+  assert.deepEqual(downloads(await streamed(t, [chunk('Done.')], { files: 'nonsense', as: consoleCtx })), []);
+});
+
+test('a PDF only named in the text is not published', async (t) => {
+  const file = put(path.join(SHARED, pdf('b')), 'tenant B');
+  assert.deepEqual(downloads(await streamed(t, [chunk(`See ${file}`)], { files: [], as: consoleCtx })), []);
 });
