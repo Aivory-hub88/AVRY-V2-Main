@@ -86,7 +86,9 @@ const BLUEPRINT_FALLBACK_TIMEOUT_MS = parseInt(process.env.BLUEPRINT_FALLBACK_TI
 // differently-hosted model (e.g. Google/OpenAI), but two separately-served
 // Qwen models still gives protection against a model-specific queue/issue,
 // which is what was chosen here.
-const BLUEPRINT_FAILOVER_MODELS = (process.env.BLUEPRINT_FAILOVER_MODELS || process.env.BLUEPRINT_FAILOVER_MODEL || 'qwen/qwen3-235b-a22b,qwen/qwen3.6-plus')
+// 2026-12-25: OpenRouter retired qwen3-235b-a22b on 2026-10-09 (404 on every
+// call); the defaults are now qwen3.7-flash and qwen3-coder-flash.
+const BLUEPRINT_FAILOVER_MODELS = (process.env.BLUEPRINT_FAILOVER_MODELS || process.env.BLUEPRINT_FAILOVER_MODEL || 'qwen/qwen3.7-flash,qwen/qwen3-coder-flash')
   .split(',')
   .map((m) => m.trim())
   .filter(Boolean);
