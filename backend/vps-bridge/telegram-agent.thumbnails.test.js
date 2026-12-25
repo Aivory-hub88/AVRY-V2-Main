@@ -149,3 +149,9 @@ test('a PDF only named in the text is not published', async (t) => {
   const file = put(path.join(SHARED, pdf('b')), 'tenant B');
   assert.deepEqual(downloads(await streamed(t, [chunk(`See ${file}`)], { files: [], as: consoleCtx })), []);
 });
+
+test('the same picture from two sources is shown once', async (t) => {
+  const mine = put(tenantFile('tenant-a', 'mine.png'), 'same picture');
+  const listed = put(path.join(SHARED, hash('d')), 'same picture');
+  assert.deepEqual(await streamedPictures(t, [chunk(`See ${mine}`)], { files: [{ path: listed }] }), ['same picture']);
+});

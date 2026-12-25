@@ -120,6 +120,7 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
     .filter((agent) => SAFE_SEGMENT.test(agent || ''))
     .map((agent) => path.join(root, 'agents', agent, 'workspace', 'uploads'));
   const published = new Map(); // source file or page URL -> thumbnail URL
+  const pictures = new Set(); // content of the pictures already published
   const documents = new Set(); // PDFs already published
 
   const isFromThisTurn = (file) => fs.statSync(file).mtimeMs >= startedAt - CLOCK_SLACK_MS;
@@ -136,11 +137,16 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
     return null;
   }
 
-  function publish(source, write) {
+  function publish(source, read) {
     if (published.has(source)) return [];
+    const png = read();
+    // The page preview and the agent's own capture are often the same picture.
+    const digest = crypto.createHash('sha256').update(png).digest('hex');
+    if (pictures.has(digest)) return [];
     const id = crypto.randomUUID();
     fs.mkdirSync(THUMBS_DIR(), { recursive: true });
-    write(path.join(THUMBS_DIR(), `${id}.png`));
+    fs.writeFileSync(path.join(THUMBS_DIR(), `${id}.png`), png);
+    pictures.add(digest);
     const url = `/api/v1/sandbox/thumbnails/${id}`;
     published.set(source, url);
     return [url];
@@ -172,7 +178,7 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
   const publishFile = (file) => {
     try {
       const real = allowedFile(file);
-      return real ? publish(real, (dst) => fs.copyFileSync(real, dst)) : [];
+      return real ? publish(real, () => fs.readFileSync(real)) : [];
     } catch (e) {
       console.error('[agent-thumbnail] failed:', e.message);
       return [];
@@ -192,7 +198,7 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
         const real = f && typeof f.path === 'string' ? producedFile(f.path) : null;
         if (!real) return [];
         try {
-          return real.endsWith('.pdf') ? publishPdf(real) : publish(real, (dst) => fs.copyFileSync(real, dst));
+          return real.endsWith('.pdf') ? publishPdf(real) : publish(real, () => fs.readFileSync(real));
         } catch (e) {
           console.error('[agent-file] failed:', e.message);
           return [];
@@ -230,7 +236,7 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
       const png = await takeScreenshot(url);
       if (!png) return [];
       try {
-        return publish(url, (dst) => fs.writeFileSync(dst, png));
+        return publish(url, () => png);
       } catch (e) {
         console.error('[agent-thumbnail] failed:', e.message);
         return [];
