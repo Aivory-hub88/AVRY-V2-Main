@@ -161,7 +161,7 @@ services:
       - N8N_API_KEY_2=${N8N_API_KEY}
       - N8N_API_KEY_3=${N8N_API_KEY}
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
-      - DIAGNOSTIC_MODEL=${DIAGNOSTIC_MODEL:-qwen/qwen3-235b-a22b}
+      - DIAGNOSTIC_MODEL=${DIAGNOSTIC_MODEL:-deepseek/deepseek-v4.1-flash}
       - AUTH_BACKEND_URL=http://avry-backend:8081
     depends_on:
       avry-zeroclaw-daemon:

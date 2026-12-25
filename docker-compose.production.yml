@@ -164,7 +164,7 @@ services:
       - N8N_API_KEY_2=${N8N_API_KEY}
       - N8N_API_KEY_3=${N8N_API_KEY}
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
-      - DIAGNOSTIC_MODEL=${DIAGNOSTIC_MODEL:-qwen/qwen3-235b-a22b}
+      - DIAGNOSTIC_MODEL=${DIAGNOSTIC_MODEL:-deepseek/deepseek-v4.1-flash}
       - AUTH_BACKEND_URL=http://avry-backend:8081
     depends_on:
       avry-zeroclaw-daemon:
@@ -706,7 +706,7 @@ services:
       COGNEE_INTERNAL_SECRET: ${COGNEE_INTERNAL_SECRET:-}
       COGNEE_AGENT_TYPE: ${COGNEE_AGENT_TYPE:-mail_ops}
       MAIL_INTELLIGENCE_MODEL: ${MAIL_INTELLIGENCE_MODEL:-deepseek/deepseek-v4-flash-0731}
-      DIAGNOSTIC_MODEL: ${DIAGNOSTIC_MODEL:-qwen/qwen3-235b-a22b}
+      DIAGNOSTIC_MODEL: ${DIAGNOSTIC_MODEL:-deepseek/deepseek-v4.1-flash}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       CF_API_TOKEN: ${CF_API_TOKEN:-}
       CF_ZONE_ID: ${CF_ZONE_ID:-}
