@@ -2513,7 +2513,7 @@ warmPingConsoleModel();
 // just never stone-cold). Cost: ~3 tokens/ping — deepseek ≈ $0.00000024/ping
 // (360/day ≈ under $0.0001/day); qwen failovers 32 pings/day/model. Well
 // under $0.01/month combined. Model defaults mirror lib/blueprintQueue.js.
-const BLUEPRINT_MODEL_DEFAULT = process.env.BLUEPRINT_MODEL || 'deepseek/deepseek-v4-flash-0731';
+const BLUEPRINT_MODEL_DEFAULT = process.env.BLUEPRINT_MODEL || 'deepseek/deepseek-v4.1-flash';
 const BLUEPRINT_FAILOVER_DEFAULTS = (process.env.BLUEPRINT_FAILOVER_MODELS || process.env.BLUEPRINT_FAILOVER_MODEL || 'qwen/qwen3.7-flash,qwen/qwen3-coder-flash')
   .split(',').map((s) => s.trim()).filter(Boolean);
 const BLUEPRINT_WARM_INTERVAL_MS = 4 * 60 * 1000;
