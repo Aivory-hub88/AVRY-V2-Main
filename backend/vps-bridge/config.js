@@ -16,21 +16,18 @@ require('dotenv').config({ path: localEnv }); // local overrides (won't overwrit
 
 /**
  * Fallback model chains — tried in order on retryable errors (429, 5xx, network, timeout).
- * Primary: qwen3-80b-a3b (free, high quality)
- * Secondary: qwen3-4b (free, fast fallback)
+ * Primary: qwen3.5-9b
  * Last resort: claude-3.5-haiku (paid, reliable)
  */
 const MODEL_CHAINS = {
   // Heavy tasks: blueprint, workflow synthesis, deep diagnostic
   heavy: [
     'qwen/qwen3.5-9b',
-    'qwen/qwen3-4b-instruct',
     'anthropic/claude-3.5-haiku',
   ],
   // Light tasks: console chat, free diagnostic, mobile
   light: [
     'qwen/qwen3.5-9b',
-    'qwen/qwen3-4b-instruct',
     'anthropic/claude-3.5-haiku',
   ],
 };

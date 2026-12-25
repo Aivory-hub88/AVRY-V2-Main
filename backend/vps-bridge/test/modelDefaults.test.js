@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const RETIRED = ['qwen/qwen3-235b-a22b'];
+const RETIRED = ['qwen/qwen3-235b-a22b', 'qwen/qwen3-4b-instruct'];
 
 const BRIDGE = path.join(__dirname, '..');
 const ROOT = path.join(BRIDGE, '..', '..');
