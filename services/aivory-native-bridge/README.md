@@ -54,8 +54,12 @@ variables in `.env`, run `ops/deploy/apply_prospect_config.py` on Cerveau's
 `config.toml`, then restart both services. To turn it off, empty
 `PROSPECT_TENANT_IDS` and restart the bridge.
 
-The `server.mjs` on the VPS also has sandbox tools that are not in this repo yet.
-Patch that file; do not overwrite it.
+## Sandbox tools
+
+`sandbox.mjs` serves `/mcp/sandbox`, shared by all agents: render a PDF or a
+spreadsheet, extract text from a PDF, run a command. It forwards to the
+avry-sandbox service (own repo) at `AVRY_SANDBOX_URL`. Like every route, it needs
+a `tenant_id`; the sandbox itself does not receive it.
 
 ## Secrets
 
