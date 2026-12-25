@@ -10,7 +10,6 @@ WorkingDirectory=/home/ubuntu/vps-bridge
 Environment=NODE_ENV=production
 Environment=PORT=3003
 Environment=ZEROCLAW_URL=http://127.0.0.1:3010
-Environment=INTERNAL_TOKEN=aivory-internal-2026
 Environment=CORS_ORIGIN=*
 ExecStart=/usr/bin/node server.js
 Restart=on-failure
