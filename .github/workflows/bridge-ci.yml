@@ -1,0 +1,37 @@
+name: bridge-ci
+
+on:
+  pull_request:
+    paths: &paths
+      - 'backend/vps-bridge/**'
+      - 'docker-compose.production.yml'
+      - 'docker-compose.local.yml'
+      - '.env.example'
+      - '.env.production.example'
+      - '.github/workflows/bridge-ci.yml'
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend/vps-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/vps-bridge/package-lock.json
+      # The lockfile was made on the server and points at Tencent's internal npm
+      # mirror. Same packages and checksums, from the public registry.
+      - run: sed -i 's#http://mirrors.tencentyun.com/npm/#https://registry.npmjs.org/#' package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: node --test test/*.test.js lib/*.test.js telegram-agent.*.test.js

@@ -26,10 +26,9 @@ const QUEUE_NAME = 'roadmaps';
 const queueConnection = new IORedis(redisOptions);
 const roadmapQueue = new Queue(QUEUE_NAME, { connection: queueConnection });
 
-// Same model the console/roadmap direct path used (server.js CONSOLE_MODEL),
-// kept identical so output quality/style doesn't change — only the routing
-// path and the reasoning profile do.
-const ROADMAP_MODEL = process.env.ROADMAP_MODEL || 'deepseek/deepseek-v4-flash-0731';
+// Same model as the blueprint and the deep diagnostic (2026-12-25; before that
+// deepseek-v4-flash-0731, the console's model).
+const ROADMAP_MODEL = process.env.ROADMAP_MODEL || 'deepseek/deepseek-v4.1-flash';
 const ROADMAP_TIMEOUT_MS = parseInt(process.env.ROADMAP_TIMEOUT_MS || '60000', 10);
 // Different-model last resort, tried reasoning-off after the primary tier
 // fails — sidesteps whatever is specifically wrong with ROADMAP_MODEL's

@@ -54,7 +54,10 @@ const blueprintQueue = new Queue(QUEUE_NAME, { connection: queueConnection });
 // So: fast attempt runs with reasoning DISABLED and a tight timeout; the
 // result is validated structurally, and only a structurally-invalid result
 // falls back to one slower reasoning-enabled attempt (the old behavior).
-const BLUEPRINT_MODEL = process.env.BLUEPRINT_MODEL || 'deepseek/deepseek-v4-flash-0731';
+//
+// 2026-12-25: moved to deepseek-v4.1-flash, the model Cerveau and the deep
+// diagnostic already use. The timings above were measured on v4-flash.
+const BLUEPRINT_MODEL = process.env.BLUEPRINT_MODEL || 'deepseek/deepseek-v4.1-flash';
 const BLUEPRINT_TIMEOUT_MS = parseInt(process.env.BLUEPRINT_TIMEOUT_MS || '90000', 10);
 // 2026-08-25: raised 240000 -> 300000. Job #21's documented incident (two
 // straight fallback timeouts under provider load) shows 240s has no margin

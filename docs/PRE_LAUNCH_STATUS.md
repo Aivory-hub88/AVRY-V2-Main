@@ -94,7 +94,7 @@ Env var kritikal hilang dari file ini **dua kali** (25 Jul, lalu 26 Jul), memati
 
 **3.5 Hapus backup rollback** — `~/.zeroclaw/data/memory/brain.db.pre-purge-20260726-233344` adalah satu-satunya file di server yang masih memuat data percakapan. Disengaja sebagai jendela rollback; hapus setelah yakin.
 
-**3.6 Bersihkan kode mati** — `vps-bridge/endpoints.js:824` punya default basi `N8N_AS_CODE_URL || 'http://localhost:3004'` (port salah, nama env beda). Tidak aktif (file tak di-`require`), tapi menyesatkan saat dibaca.
+**3.6 Bersihkan kode mati** — `vps-bridge/endpoints.js:824` punya default basi `N8N_AS_CODE_URL || 'http://localhost:3004'` (port salah, nama env beda). Tidak aktif (file tak di-`require`), tapi menyesatkan saat dibaca. **Selesai 2026-12-25:** file dihapus.
 
 ### P2 — pasca-launch
 
