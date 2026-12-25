@@ -1,14 +1,16 @@
 /**
- * Browser screenshots shown in an agent's reply.
+ * Browser screenshots and PDFs shown in an agent's reply.
  *
  * Cerveau stores what the agent's browser captures in two places: the tenant's own
  * folder, and `agents/<agent>/workspace/uploads/<sha256>.png`, which ALL tenants of
  * that agent share. A file in the shared folder says nothing about whose it is, so it
- * is only published when this turn's output names it AND it was written during this
+ * is only published when Cerveau lists it in the turn's `files` (what the turn's tools
+ * really produced), or when this turn's output names it AND it was written during this
  * turn. Never pick a shared file by "newest" or "recent" alone.
  *
- * Published copies get a random id: the endpoint that serves them checks that the
- * viewer is signed in, not who the picture belongs to.
+ * Published pictures get a random id: the endpoint that serves them checks that the
+ * viewer is signed in, not who the picture belongs to. PDFs go in a folder named after
+ * their owner, and the backend only looks in the folder of the user who asks.
  */
 const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
@@ -27,8 +29,16 @@ const CLOCK_SLACK_MS = 1000;
 const ABSOLUTE_REF = /\/[^\s"'`)]+\.png/gi;
 const SHARED_REF = /uploads\/([0-9a-f]{64}\.png)/gi;
 const SHARED_NAME = /^[0-9a-f]{64}\.png$/i;
+const PRODUCED_NAME = /^[0-9a-f]{64}\.(png|pdf)$/;
+/** Where Cerveau keeps a produced file. Of no use to the reader of a reply. */
+const PRODUCED_PATH = /(?:\/[^\s"'`()[\]]+)?\/agents\/[A-Za-z0-9_-]+\/workspace\/uploads\/[0-9a-f]{64}\.([a-z0-9]+)/gi;
 const SAFE_SEGMENT = /^[A-Za-z0-9_-]+$/;
 const PAGE_URL = /https?:\/\/[^\s"'`<>)]+/i;
+
+/** `text` with the server path of each produced file replaced by a plain file name. */
+function hideServerPaths(text) {
+  return text.replace(PRODUCED_PATH, (_, ext) => (ext.toLowerCase() === 'pdf' ? 'document.pdf' : `image.${ext}`));
+}
 
 /** The first web address in the user's message, else in the reply so far, without trailing punctuation. */
 function findPageUrl(userText, replyText) {
@@ -110,6 +120,7 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
     .filter((agent) => SAFE_SEGMENT.test(agent || ''))
     .map((agent) => path.join(root, 'agents', agent, 'workspace', 'uploads'));
   const published = new Map(); // source file or page URL -> thumbnail URL
+  const documents = new Set(); // PDFs already published
 
   const isFromThisTurn = (file) => fs.statSync(file).mtimeMs >= startedAt - CLOCK_SLACK_MS;
 
@@ -135,6 +146,29 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
     return [url];
   }
 
+  /** A PDF only its owner can download. Only the Console can offer that download. */
+  function publishPdf(real) {
+    if (documents.has(real) || ctx.channel !== 'console' || !SAFE_SEGMENT.test(ctx.user_id || '')) return [];
+    const id = crypto.randomUUID();
+    const dir = path.join(THUMBS_DIR(), 'files', ctx.user_id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(real, path.join(dir, `${id}.pdf`));
+    documents.add(real);
+    return [`/api/v1/sandbox/artifacts/${id}`];
+  }
+
+  /** `file` with links resolved, if it is a produced file in some agent's upload folder; else null. */
+  function producedFile(file) {
+    try {
+      const real = fs.realpathSync(file);
+      const [agent, ...rest] = path.relative(fs.realpathSync(path.join(root, 'agents')), real).split(path.sep);
+      const inUploads = SAFE_SEGMENT.test(agent) && rest.length === 3 && rest[0] === 'workspace' && rest[1] === 'uploads';
+      return inUploads && PRODUCED_NAME.test(rest[2]) ? real : null;
+    } catch {
+      return null;
+    }
+  }
+
   const publishFile = (file) => {
     try {
       const real = allowedFile(file);
@@ -147,6 +181,24 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
 
   return {
     get count() { return published.size; },
+
+    /**
+     * Files Cerveau says this turn's tools produced. An identical file is stored only
+     * once, so it can be older than the turn: its date must not matter here.
+     */
+    fromFiles(files) {
+      if (!Array.isArray(files)) return [];
+      return files.flatMap((f) => {
+        const real = f && typeof f.path === 'string' ? producedFile(f.path) : null;
+        if (!real) return [];
+        try {
+          return real.endsWith('.pdf') ? publishPdf(real) : publish(real, (dst) => fs.copyFileSync(real, dst));
+        } catch (e) {
+          console.error('[agent-file] failed:', e.message);
+          return [];
+        }
+      });
+    },
 
     /** Screenshots this turn's output names. */
     fromText(text) {
@@ -187,4 +239,4 @@ function createTurnThumbnails(ctx, { startedAt = Date.now(), takeScreenshot = sc
   };
 }
 
-module.exports = { createTurnThumbnails, findPageUrl, isPublicPageUrl };
+module.exports = { createTurnThumbnails, findPageUrl, hideServerPaths, isPublicPageUrl };

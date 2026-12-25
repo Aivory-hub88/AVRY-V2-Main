@@ -34,7 +34,7 @@ const AGENT_MODEL = () => process.env.TELEGRAM_AGENT_MODEL || 'deepseek/deepseek
 const SEARCH_MODEL = () => process.env.TELEGRAM_SEARCH_MODEL || 'perplexity/sonar';
 const { guardedPostJson } = require('./lib/guardedHttps');
 const { explainUserKeyFailure } = require('./lib/byokFailure');
-const { createTurnThumbnails, findPageUrl } = require('./lib/agentThumbnails');
+const { createTurnThumbnails, findPageUrl, hideServerPaths } = require('./lib/agentThumbnails');
 const BACKEND_URL = () => (process.env.BACKEND_INTERNAL_URL || 'http://localhost:8081').replace(/\/$/, '');
 const N8N_URL = () => (process.env.N8N_BASE_URL || 'http://localhost:5678').replace(/\/$/, '');
 const CERVEAU_WEBHOOK_URL = () => process.env.CERVEAU_WEBHOOK_URL || 'http://127.0.0.1:3105/webhook';
@@ -1179,10 +1179,13 @@ async function streamCerveau(ctx, userText, res) {
               }
             }
           }
-          pendingThumbs.push(...thumbnails.fromText(JSON.stringify(frame)));
+          if (frame.type !== 'done') pendingThumbs.push(...thumbnails.fromText(JSON.stringify(frame)));
           if (frame.type === 'done') {
             finished = true;
-            pendingThumbs.push(...thumbnails.fromText(streamedText), ...thumbnails.fromTenantFolder());
+            const { files, ...publicFrame } = frame;
+            // Server paths stay on the server.
+            if (files !== undefined) out = `data: ${JSON.stringify(publicFrame)}`;
+            pendingThumbs.push(...thumbnails.fromFiles(files), ...thumbnails.fromText(streamedText), ...thumbnails.fromTenantFolder());
             if (sawBrowserTool && thumbnails.count === 0) {
               pendingThumbs.push(...await thumbnails.fromPage(findPageUrl(userText, streamedText)));
             }
@@ -1277,7 +1280,8 @@ async function callCerveau(ctx, userText) {
   const data = await res.json();
   let reply = data && data.response;
   if (!reply) throw new Error('Empty Cerveau response');
-  const thumbUrls = [...thumbnails.fromText(reply), ...thumbnails.fromTenantFolder()];
+  const thumbUrls = [...thumbnails.fromFiles(data.files), ...thumbnails.fromText(reply), ...thumbnails.fromTenantFolder()];
+  reply = hideServerPaths(reply);
   if (thumbUrls.length > 0) {
     reply = `${reply}\n\n${thumbUrls.join('\n')}`;
   }
