@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 import { listResponse, query, rowsOrNotFound } from '../db.mjs';
 import { forecastFunnel } from '../forecast.mjs';
+import {
+  MAX_BUSINESSES, MAX_PEOPLE, companyProfile, findCompanyPeople, findLocalBusinesses, prospectEnabled, verifyWorkEmail,
+} from '../prospect.mjs';
 
 // Native, zero-signup CRM/lead-pipeline backend for the leads_qualifier agent
 // type. Mirrors customer-service.mjs's structure: tenant_id is injected by the
@@ -412,5 +415,58 @@ export const tools = [
     // Pure computation on the arguments: no tenant data is read or written,
     // so the tenant id the bridge passes in is deliberately unused.
     handler: async (args) => forecastFunnel(args),
+  },
+  // Paid per call, so only listed tenants get them (see prospect.mjs).
+  {
+    name: 'find_local_businesses',
+    description:
+      'Find businesses in a city on Google Maps: name, category, address, phone, website and rating. The best ' +
+      'starting point for small and local businesses. Costs a little per call and shares a daily budget: only ' +
+      'use it when the user asks for prospects, with one well-chosen search rather than many variations.',
+    inputSchema: {
+      query: z.string().min(2).max(120).describe('Kind of business, e.g. "klinik gigi"'),
+      location: z.string().min(2).max(120).describe('City or area, e.g. "Surabaya"'),
+      limit: z.number().int().min(1).max(MAX_BUSINESSES).default(MAX_BUSINESSES),
+    },
+    action: 'find_local_businesses',
+    enabled: prospectEnabled,
+    handler: findLocalBusinesses,
+  },
+  {
+    name: 'company_profile',
+    description:
+      'Look up a company by its website: industry, size, city, LinkedIn page and public contact details. Works ' +
+      'well for larger companies; small ones are often missing. Costs a little per call.',
+    inputSchema: { website: z.string().min(3).max(300) },
+    action: 'company_profile',
+    enabled: prospectEnabled,
+    handler: companyProfile,
+  },
+  {
+    name: 'find_company_people',
+    description:
+      'Find people at a company by job title or seniority, with their LinkedIn page and work email when ' +
+      'published. Works for larger companies; for small ones use find_local_businesses and the phone number ' +
+      'instead. This is personal data: only search when the user asks for contacts for a stated business ' +
+      'purpose, and ask for no more people than needed. Never use the results for bulk or unsolicited mass ' +
+      'messages. Costs per person returned.',
+    inputSchema: {
+      website: z.string().min(3).max(300).optional().describe('Company website; preferred'),
+      brief: z.string().min(5).max(300).optional().describe('Description to search by when the company is not known'),
+      title: z.string().max(120).optional(),
+      seniority: z.array(z.enum(['owner_founder', 'c_level', 'vp', 'director', 'manager'])).max(5).optional(),
+      limit: z.number().int().min(1).max(MAX_PEOPLE).default(5),
+    },
+    action: 'find_company_people',
+    enabled: prospectEnabled,
+    handler: findCompanyPeople,
+  },
+  {
+    name: 'verify_work_email',
+    description: 'Check whether one work email address accepts mail. Use it before relying on an address that is not marked email_ready.',
+    inputSchema: { email: z.string().email().max(254) },
+    action: 'verify_work_email',
+    enabled: prospectEnabled,
+    handler: verifyWorkEmail,
   },
 ];
