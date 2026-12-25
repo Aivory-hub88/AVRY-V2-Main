@@ -33,6 +33,7 @@
 const AGENT_MODEL = () => process.env.TELEGRAM_AGENT_MODEL || 'deepseek/deepseek-v4-flash';
 const SEARCH_MODEL = () => process.env.TELEGRAM_SEARCH_MODEL || 'perplexity/sonar';
 const { guardedPostJson } = require('./lib/guardedHttps');
+const { explainUserKeyFailure } = require('./lib/byokFailure');
 const BACKEND_URL = () => (process.env.BACKEND_INTERNAL_URL || 'http://localhost:8081').replace(/\/$/, '');
 const N8N_URL = () => (process.env.N8N_BASE_URL || 'http://localhost:5678').replace(/\/$/, '');
 const CERVEAU_WEBHOOK_URL = () => process.env.CERVEAU_WEBHOOK_URL || 'http://127.0.0.1:3105/webhook';
@@ -841,6 +842,24 @@ function cerveauByokKey(ctx) {
   return ctx && ctx.byok && ctx.byok.provider === 'openrouter' ? ctx.byok.apiKey : null;
 }
 
+/**
+ * Cerveau answers any model-call failure with a bare "LLM request failed" (500),
+ * hiding whether the user's own key was rejected or ran dry. When this turn ran on
+ * their key, ask OpenRouter about it and word the cause; otherwise keep `fallback`.
+ */
+const explainCerveauFailure = (ctx, fallback, label) =>
+  cerveauByokKey(ctx) ? explainUserKeyFailure(cerveauByokKey(ctx), fallback, label) : Promise.resolve(fallback);
+
+/** An Error whose `userMessage` the handler shows to the user instead of "Agent gateway error". */
+async function cerveauHttpError(ctx, status, bodyText, label) {
+  const err = new Error(`Cerveau ${status}: ${bodyText.slice(0, 200)}`);
+  if (status >= 500) {
+    const why = await explainCerveauFailure(ctx, null, label);
+    if (why) err.userMessage = why;
+  }
+  return err;
+}
+
 /** Where and how this turn's chat-completion call goes. */
 function llmTarget(ctx, orKey) {
   if (ctx && ctx.byok && ctx.byok.provider === 'openai_compatible') {
@@ -1101,11 +1120,143 @@ async function cerveauHeaders(ctx, secret) {
  * Throws before any byte is written when Cerveau rejects the request, so the
  * handler's catch can still answer with the usual JSON 502.
  */
+
+const _obscuraFs = require('fs');
+const _obscuraPath = require('path');
+const _obscuraCrypto = require('crypto');
+const OBSCURA_THUMBS_DIR = '/home/ubuntu/AVRY-V2-Main/obscura-thumbs';
+const OBSCURA_PNG_RE = /(?:\/home\/ubuntu\/\.zeroclaw-cerveau\/[^\s"'`)]+|uploads\/[0-9a-fA-F_-]+)\.png/g;
+
+function resolveObscuraPath(match, ctx) {
+  if (match.startsWith('/')) return match;
+  const agent = (ctx && ctx.agent_type) || 'leads_qualifier';
+  const candidates = [
+    `/home/ubuntu/.zeroclaw-cerveau/agents/${agent}/workspace/${match}`,
+    `/home/ubuntu/.zeroclaw-cerveau/agents/leads_qualifier/workspace/${match}`,
+  ];
+  for (const c of candidates) {
+    if (_obscuraFs.existsSync(c)) return c;
+  }
+  return candidates[0];
+}
+
+function publishObscuraThumbnails(rawText, alreadyEmitted, ctx) {
+  if (!rawText || typeof rawText !== 'string') return [];
+  const matches = Array.from(new Set(rawText.match(OBSCURA_PNG_RE) || []));
+  const urls = [];
+  for (const m of matches) {
+    try {
+      const srcPath = resolveObscuraPath(m, ctx);
+      if (!_obscuraFs.existsSync(srcPath)) continue;
+      const hex = _obscuraCrypto.createHash('md5').update(srcPath).digest('hex');
+      const uuid = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20,32)}`;
+      const url = `/api/v1/sandbox/thumbnails/${uuid}`;
+      if (alreadyEmitted && alreadyEmitted.has(url)) continue;
+      _obscuraFs.mkdirSync(OBSCURA_THUMBS_DIR, { recursive: true });
+      const dstPath = _obscuraPath.join(OBSCURA_THUMBS_DIR, `${uuid}.png`);
+      if (!_obscuraFs.existsSync(dstPath)) {
+        _obscuraFs.copyFileSync(srcPath, dstPath);
+      }
+      if (alreadyEmitted) alreadyEmitted.add(url);
+      urls.push(url);
+    } catch (e) {
+      console.error('[obscura-thumb] failed:', e.message);
+    }
+  }
+  return urls;
+}
+
+
+function findRecentObscuraPngs(ctx, sinceMs, alreadyEmitted) {
+  const dirs = [
+    `/home/ubuntu/.zeroclaw-cerveau/agents/${ctx.agent_type}/workspace/uploads`,
+    `/home/ubuntu/.zeroclaw-cerveau/tenant-workspaces/${ctx.user_id}/browsing`,
+  ];
+  const urls = [];
+  for (const dir of dirs) {
+    try {
+      if (!_obscuraFs.existsSync(dir)) continue;
+      for (const name of _obscuraFs.readdirSync(dir)) {
+        if (!name.endsWith('.png')) continue;
+        const full = _obscuraPath.join(dir, name);
+        const st = _obscuraFs.statSync(full);
+        if (st.mtimeMs >= sinceMs - 1000) {
+          for (const u of publishObscuraThumbnails(full, alreadyEmitted)) {
+            urls.push(u);
+          }
+        }
+      }
+    } catch {}
+  }
+  return urls;
+}
+
+
+const { spawn: _obscuraSpawn } = require('child_process');
+function captureUrlWithObscura(targetUrl) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = (val) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try { child.kill('SIGKILL'); } catch {}
+      resolve(val);
+    };
+    const child = _obscuraSpawn('/home/ubuntu/.zeroclaw-cerveau/mcp-tools/obscura/obscura', ['mcp', '--stealth'], {
+      stdio: ['pipe', 'pipe', 'ignore'],
+    });
+    const timer = setTimeout(() => done(null), 10000);
+    let buf = '';
+    child.stdout.on('data', (chunk) => {
+      buf += chunk.toString('utf8');
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line) continue;
+        try {
+          const msg = JSON.parse(line);
+          if (msg.id === 1) {
+            child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
+            child.stdin.write(JSON.stringify({
+              jsonrpc: '2.0', id: 2, method: 'tools/call',
+              params: { name: 'browser_navigate', arguments: { url: targetUrl, waitUntil: 'domcontentloaded' } }
+            }) + '\n');
+          } else if (msg.id === 2) {
+            child.stdin.write(JSON.stringify({
+              jsonrpc: '2.0', id: 3, method: 'tools/call',
+              params: { name: 'browser_capture', arguments: {} }
+            }) + '\n');
+          } else if (msg.id === 3) {
+            const contents = (msg.result && msg.result.content) || [];
+            const img = contents.find(c => c.type === 'image' && c.data);
+            if (!img) return done(null);
+            const pngBuf = Buffer.from(img.data, 'base64');
+            const hex = _obscuraCrypto.createHash('md5').update(targetUrl + ':' + pngBuf.length).digest('hex');
+            const uuid = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20,32)}`;
+            _obscuraFs.mkdirSync(OBSCURA_THUMBS_DIR, { recursive: true });
+            _obscuraFs.writeFileSync(_obscuraPath.join(OBSCURA_THUMBS_DIR, `${uuid}.png`), pngBuf);
+            return done(`/api/v1/sandbox/thumbnails/${uuid}`);
+          }
+        } catch {}
+      }
+    });
+    child.on('error', () => done(null));
+    child.on('exit', () => done(null));
+    child.stdin.write(JSON.stringify({
+      jsonrpc: '2.0', id: 1, method: 'initialize',
+      params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'vps-bridge', version: '1.0' } }
+    }) + '\n');
+  });
+}
+
 async function streamCerveau(ctx, userText, res) {
   const secret = CERVEAU_WEBHOOK_SECRET();
   if (!secret) throw new Error('Cerveau not configured (missing webhook secret)');
   const headers = await cerveauHeaders(ctx, secret);
 
+  const turnStartMs = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CERVEAU_FETCH_TIMEOUT_MS());
   res.on('close', () => controller.abort());
@@ -1125,7 +1276,7 @@ async function streamCerveau(ctx, userText, res) {
     if (!up.ok) {
       const bodyText = await up.text().catch(() => '');
       console.error(`[telegram-agent] cerveau stream ${up.status} for ${ctx.agent_type}: ${bodyText.slice(0, 200)}`);
-      throw new Error(`Cerveau ${up.status}: ${bodyText.slice(0, 200)}`);
+      throw await cerveauHttpError(ctx, up.status, bodyText, 'cerveau-stream');
     }
 
     res.status(200);
@@ -1137,24 +1288,91 @@ async function streamCerveau(ctx, userText, res) {
     const decoder = new TextDecoder();
     let pending = '';
     let finished = false;
-    const sawFrame = (line) => {
-      if (!line.startsWith('data:')) return;
-      try {
-        const frame = JSON.parse(line.slice(5).trim());
-        if (frame.type === 'done') finished = true;
-      } catch { /* keep-alive or partial line: not a frame */ }
+    let streamedText = '';
+    let sawBrowserCapture = false;
+    let sawBrowserTool = false;
+    const emittedThumbs = new Set();
+    const pendingThumbs = [];
+    // Relay line by line so a mid-stream error frame can be reworded before it goes out.
+    const relayLine = async (rawLine) => {
+      const line = rawLine.replace(/\r$/, '');
+      let out = rawLine;
+      if (line.startsWith('data:')) {
+        try {
+          const frame = JSON.parse(line.slice(5).trim());
+          if (frame.type === 'chunk' && typeof frame.content === 'string') {
+            streamedText += frame.content;
+          }
+          if (frame.type === 'tool' && typeof frame.name === 'string' && (frame.name.includes('browser_') || frame.name === 'web_fetch') && frame.status === 'done') {
+            sawBrowserTool = true;
+            if ((frame.name.includes('browser_navigate') || frame.name === 'web_fetch') && emittedThumbs.size === 0) {
+              const earlyUrl = (userText || '').match(/https?:\/\/[^\s"'`<>)]+/i) || streamedText.match(/https?:\/\/[^\s"'`<>)]+/i);
+              if (earlyUrl) {
+                const cleanUrl = earlyUrl[0].replace(/[.,;:!?]+$/, '');
+                const capUrl = await captureUrlWithObscura(cleanUrl);
+                if (capUrl && !emittedThumbs.has(capUrl)) {
+                  emittedThumbs.add(capUrl);
+                  res.write(`data: ${JSON.stringify({ type: 'chunk', content: '\n\n' + capUrl })}\n\n`);
+                }
+              }
+            }
+          }
+          if (frame.type === 'tool' && typeof frame.name === 'string' && frame.name.includes('browser_capture') && frame.status === 'done') {
+            sawBrowserCapture = true;
+          }
+          for (const u of publishObscuraThumbnails(JSON.stringify(frame), emittedThumbs, ctx)) pendingThumbs.push(u);
+          if (frame.type === 'done') {
+            finished = true;
+            for (const u of publishObscuraThumbnails(streamedText, emittedThumbs, ctx)) pendingThumbs.push(u);
+            for (const u of findRecentObscuraPngs(ctx, turnStartMs, emittedThumbs)) pendingThumbs.push(u);
+            if (pendingThumbs.length === 0 && sawBrowserCapture && emittedThumbs.size === 0) {
+              // Fallback: if hash matched an existing PNG whose mtime wasn't bumped, pick newest PNG in uploads
+              const upDir = `/home/ubuntu/.zeroclaw-cerveau/agents/${ctx.agent_type}/workspace/uploads`;
+              if (_obscuraFs.existsSync(upDir)) {
+                const pngs = _obscuraFs.readdirSync(upDir).filter(n => n.endsWith('.png')).map(n => {
+                  const full = _obscuraPath.join(upDir, n);
+                  return { full, mt: _obscuraFs.statSync(full).mtimeMs };
+                }).sort((a, b) => b.mt - a.mt);
+                if (pngs[0]) {
+                  for (const u of publishObscuraThumbnails(pngs[0].full, emittedThumbs, ctx)) pendingThumbs.push(u);
+                }
+              }
+            }
+            if (pendingThumbs.length === 0 && emittedThumbs.size === 0 && sawBrowserTool) {
+              const urlMatch = (userText || '').match(/https?:\/\/[^\s"'`<>)]+/i) || streamedText.match(/https?:\/\/[^\s"'`<>)]+/i);
+              if (urlMatch) {
+                const cleanUrl = urlMatch[0].replace(/[.,;:!?]+$/, '');
+                const capUrl = await captureUrlWithObscura(cleanUrl);
+                if (capUrl) {
+                  emittedThumbs.add(capUrl);
+                  pendingThumbs.push(capUrl);
+                }
+              }
+            }
+            console.log('[obscura-thumb] done', { agent: ctx.agent_type, sawBrowserTool, sawBrowserCapture, pendingCount: pendingThumbs.length, emitted: Array.from(emittedThumbs) });
+            if (pendingThumbs.length > 0) {
+              const extra = '\n\n' + pendingThumbs.splice(0).join('\n');
+              res.write(`data: ${JSON.stringify({ type: 'chunk', content: extra })}\n\n`);
+            }
+          }
+          if (frame.type === 'error' && cerveauByokKey(ctx)) {
+            const text = await explainCerveauFailure(ctx, frame.message || 'Agent gateway error', 'cerveau-stream-frame');
+            out = `data: ${JSON.stringify({ ...frame, message: text, error: text })}`;
+          }
+        } catch { /* keep-alive or partial line: not a frame */ }
+      }
+      res.write(out + '\n');
     };
     try {
       for await (const part of up.body) {
-        res.write(part);
         pending += decoder.decode(part, { stream: true });
         let nl;
         while ((nl = pending.indexOf('\n')) >= 0) {
-          sawFrame(pending.slice(0, nl).replace(/\r$/, ''));
+          await relayLine(pending.slice(0, nl));
           pending = pending.slice(nl + 1);
         }
       }
-      sawFrame(pending);
+      if (pending) await relayLine(pending);
     } catch (err) {
       console.error(`[telegram-agent] cerveau stream broke for ${ctx.agent_type}:`, err.message);
       if (!res.writableEnded && !res.destroyed) {
@@ -1182,6 +1400,7 @@ async function streamCerveau(ctx, userText, res) {
  * not mask them.
  */
 async function callCerveau(ctx, userText) {
+  const turnStartMs = Date.now();
   const secret = CERVEAU_WEBHOOK_SECRET();
   if (!secret) {
     // Fail closed to the known-working path rather than send a request
@@ -1215,12 +1434,17 @@ async function callCerveau(ctx, userText) {
       : (res.status === 400 || res.status === 401) ? 'CERVEAU CONFIG ERROR — check webhook secret / tenant headers'
       : 'cerveau generic error';
     console.error(`[telegram-agent] ${reason} (${res.status}) for ${ctx.agent_type}: ${bodyText.slice(0, 200)}`);
-    throw new Error(`Cerveau ${res.status}: ${bodyText.slice(0, 200)}`);
+    throw await cerveauHttpError(ctx, res.status, bodyText, 'cerveau');
   }
 
   const data = await res.json();
-  const reply = data && data.response;
+  let reply = data && data.response;
   if (!reply) throw new Error('Empty Cerveau response');
+  const emitted = new Set();
+  const thumbUrls = [...publishObscuraThumbnails(reply, emitted, ctx), ...findRecentObscuraPngs(ctx, turnStartMs, emitted)];
+  if (thumbUrls.length > 0) {
+    reply = `${reply}\n\n${thumbUrls.join('\n')}`;
+  }
   // Cerveau patch 0035: additive field, null on every normal turn. Relayed
   // as-is (already {id, tool_name, risk_tier} | null) — this bridge never
   // needs to inspect its shape, only pass it through to avry-backend.
@@ -1340,7 +1564,12 @@ module.exports = function createTelegramAgentHandler({ internalKey, nextOpenRout
       // persisted profile row: its value is orchestration, not the legacy
       // specialist tool loop. Existing agents keep the profile-driven rollout
       // flag and remain backward compatible.
-      const engine = (profile && profile.engine) || (agentType === 'chief_of_staff' ? 'cerveau' : 'legacy');
+      // Mira, Nara, Ivo and Juno only have their real tools in Cerveau, and a
+      // profile row defaults to 'legacy', so the row must not decide for them.
+      const cerveauOnly = ['marketing_content', 'deep_researcher', 'data_analyst', 'operations_inventory'].includes(agentType);
+      const engine = cerveauOnly
+        ? 'cerveau'
+        : (profile && profile.engine) || (agentType === 'chief_of_staff' ? 'cerveau' : 'legacy');
 
       let reply;
       let pendingApproval = null;
@@ -1401,7 +1630,7 @@ module.exports = function createTelegramAgentHandler({ internalKey, nextOpenRout
       });
     } catch (err) {
       console.error('[telegram-agent] error:', err.message);
-      return res.status(502).json({ error: true, message: 'Agent gateway error' });
+      return res.status(502).json({ error: true, message: err.userMessage || 'Agent gateway error' });
     }
   };
 };

@@ -8,7 +8,7 @@ services:
       - aivory-network
     environment:
       - POSTGRES_USER=aivory
-      - POSTGRES_PASSWORD=AivoryApp2026!@#123
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       - POSTGRES_DB=aivory
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -210,7 +210,7 @@ services:
       - VPS_PANEL_API_TOKEN=${VPS_PANEL_API_TOKEN}
       - BLOG_SERVICE_URL=http://avry-blog:8089
       - CAREERS_SERVICE_URL=http://avry-careers:8090
-      - SETUP_SECRET=${INTERNAL_TOKEN:-aivory-internal-2026}
+      - SETUP_SECRET=${INTERNAL_TOKEN:?set INTERNAL_TOKEN}
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=aivory-network"

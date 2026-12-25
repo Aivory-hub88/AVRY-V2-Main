@@ -3,12 +3,15 @@
 const { Pool } = require('pg');
 try { require('dotenv').config(); } catch (e) {}
 
+// No built-in default: this repository is public.
+if (!process.env.PGPASSWORD) console.error('[pg] PGPASSWORD is not set');
+
 const pool = new Pool({
   host: process.env.PGHOST || '127.0.0.1',
   port: Number(process.env.PGPORT) || 5432,
   database: process.env.PGDATABASE || 'aivory',
   user: process.env.PGUSER || 'aivory',
-  password: process.env.PGPASSWORD || 'AivoryApp2026!@#123',
+  password: process.env.PGPASSWORD || '',
   max: 5,
   idleTimeoutMillis: 30000,
 });

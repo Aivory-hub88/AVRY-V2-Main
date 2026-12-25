@@ -10,6 +10,7 @@
  * in server.js (kept there untouched as a fallback). Used by worker.js.
  */
 const { Queue } = require('bullmq');
+const { messageForStatus, GENERIC } = require('./byokFailure');
 const IORedis = require('ioredis');
 const { v4: uuidv4 } = require('uuid');
 const { buildWebContext, createRedisCache, defaultCallExtractor } = require('./webContext');
@@ -166,6 +167,12 @@ async function callModel({ model, userContent, reasoningEnabled, timeoutMs, tier
 
   if (!orRes.ok || !orRes.body) {
     const errText = orRes.body ? await orRes.text().catch(() => 'unknown error') : 'no body';
+    // The job's failedReason is what the user sees: on their own key, say what to fix.
+    if (apiKey && apiKey !== process.env.OPENROUTER_API_KEY) {
+      const msg = messageForStatus(orRes.status, String(errText));
+      console.error(`[openrouter] diagnostic ${tier} -> ${orRes.status} (byok)`);
+      if (msg !== GENERIC) throw new Error(msg);
+    }
     throw new Error(`OpenRouter error ${orRes.status}: ${String(errText).substring(0, 200)}`);
   }
 

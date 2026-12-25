@@ -23,7 +23,8 @@ const roadmapConcurrency = parseInt(process.env.ROADMAP_WORKER_CONCURRENCY || '3
 const { userOpenRouterKey } = require('./lib/byokOpenRouter');
 // A job names the user it was submitted for (only when the dashboard proved it);
 // their own OpenRouter key, if BYOK is on, is fetched here per run and never put in Redis.
-const INTERNAL_KEY = process.env.INTERNAL_TOKEN || 'aivory-internal-2026';
+const INTERNAL_KEY = process.env.INTERNAL_TOKEN || ''; // no built-in default (fail-safe)
+if (!INTERNAL_KEY) console.error('[bridge] INTERNAL_TOKEN is not set');
 const keyForJob = (job) => (job.data && job.data.callerUserId ? userOpenRouterKey(job.data.callerUserId, INTERNAL_KEY) : null);
 
 const worker = new Worker(

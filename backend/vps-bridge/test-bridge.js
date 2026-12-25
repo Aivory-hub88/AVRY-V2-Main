@@ -4,7 +4,7 @@
  */
 
 const BRIDGE_URL = process.env.BRIDGE_URL || 'http://localhost:3001';
-const API_KEY = process.env.API_KEY || 'your-api-key-here';
+const API_KEY = process.env.API_KEY || '';
 
 async function fetchJSON(url, options = {}) {
   const res = await fetch(url, options);

@@ -25,26 +25,28 @@ const ctx = { user_id: 'u1', agent_type: 'leads_qualifier', session_id: 's1', in
 test('relays chunk frames as they arrive and reports a clean finish', async (t) => {
   process.env.CERVEAU_WEBHOOK_SECRET = 'test-secret';
   let seen;
+  let sentBeforeSecondChunk;
+  const res = fakeRes();
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     seen = { url, headers: init.headers };
     // The `done` frame is split across two network chunks on purpose.
     return {
       ok: true,
-      body: Readable.from([
-        Buffer.from('data: {"type":"chunk","content":"Hal"}\n\n'),
-        Buffer.from('data: {"type":"chunk","content":"o"}\n\ndata: {"type":"do'),
-        Buffer.from('ne","pending_approval":null}\n\n'),
-      ]),
+      body: (async function* () {
+        yield Buffer.from('data: {"type":"chunk","content":"Hal"}\n\n');
+        sentBeforeSecondChunk = res.written.join('');
+        yield Buffer.from('data: {"type":"chunk","content":"o"}\n\ndata: {"type":"do');
+        yield Buffer.from('ne","pending_approval":null}\n\n');
+      })(),
     };
   });
-  const res = fakeRes();
   const finished = await streamCerveau(ctx, 'hi', res);
   assert.equal(finished, true);
   assert.match(seen.url, /\/webhook\/stream$/);
   assert.equal(seen.headers.Accept, 'text/event-stream');
   assert.equal(seen.headers['X-Tenant-Id'], 'u1');
   assert.equal(res.headers['Content-Type'], 'text/event-stream; charset=utf-8');
-  assert.equal(res.written.length, 3, 'each upstream chunk is forwarded without waiting for the rest');
+  assert.equal(sentBeforeSecondChunk, 'data: {"type":"chunk","content":"Hal"}\n\n', 'a chunk is forwarded without waiting for the rest');
   assert.equal(res.written.join(''),
     'data: {"type":"chunk","content":"Hal"}\n\ndata: {"type":"chunk","content":"o"}\n\ndata: {"type":"done","pending_approval":null}\n\n');
   assert.equal(res.writableEnded, true);
