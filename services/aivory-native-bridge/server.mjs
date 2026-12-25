@@ -81,6 +81,8 @@ function buildMcpServerForSession(agentModule, tenantId) {
   }
 
   for (const t of agentModule.tools) {
+    // Tools limited to some tenants are not even listed for the others.
+    if (t.enabled && !t.enabled(tenantId)) continue;
     server.registerTool(
       t.name,
       { description: t.description, inputSchema: t.inputSchema },
