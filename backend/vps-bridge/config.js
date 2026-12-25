@@ -1,6 +1,6 @@
 /**
  * VPS Bridge Configuration
- * Model routing and environment configuration
+ * Environment configuration
  */
 
 // Load unified .env from project root (falls back to local .env if root missing)
@@ -9,72 +9,6 @@ const rootEnv = path.join(__dirname, '..', '.env');
 const localEnv = path.join(__dirname, '.env');
 require('dotenv').config({ path: rootEnv });
 require('dotenv').config({ path: localEnv }); // local overrides (won't overwrite existing)
-
-// ============================================================================
-// MODEL ROUTING CONFIGURATION
-// ============================================================================
-
-/**
- * Fallback model chains — tried in order on retryable errors (429, 5xx, network, timeout).
- * Primary: qwen3.5-9b
- * Last resort: claude-3.5-haiku (paid, reliable)
- */
-const MODEL_CHAINS = {
-  // Heavy tasks: blueprint, workflow synthesis, deep diagnostic
-  heavy: [
-    'qwen/qwen3.5-9b',
-    'anthropic/claude-3.5-haiku',
-  ],
-  // Light tasks: console chat, free diagnostic, mobile
-  light: [
-    'qwen/qwen3.5-9b',
-    'anthropic/claude-3.5-haiku',
-  ],
-};
-
-/**
- * Maps endpoints to model fallback chains and use cases.
- * `models` is an ordered array — callLLMWithFallback tries each in sequence.
- *
- * MODEL ROUTING TABLE:
- * - Console chat: heavy chain (streaming)
- * - Free Diagnostic: light chain
- * - Deep Diagnostic: heavy chain
- * - Blueprint: heavy chain (quality + architecture)
- * - Workflow Synthesis: heavy chain (structured JSON/config)
- */
-const MODEL_ROUTING = {
-  '/console/stream': {
-    model: MODEL_CHAINS.heavy[0],
-    models: MODEL_CHAINS.heavy,
-    useCase: 'console',
-    streaming: true
-  },
-  '/diagnostics/free/run': {
-    model: MODEL_CHAINS.light[0],
-    models: MODEL_CHAINS.light,
-    useCase: 'diagnostic',
-    streaming: false
-  },
-  '/diagnostics/run': {
-    model: MODEL_CHAINS.heavy[0],
-    models: MODEL_CHAINS.heavy,
-    useCase: 'diagnostic',
-    streaming: false
-  },
-  '/blueprints/generate': {
-    model: MODEL_CHAINS.heavy[0],
-    models: MODEL_CHAINS.heavy,
-    useCase: 'blueprint',
-    streaming: false
-  },
-  '/workflows/synthesize': {
-    model: MODEL_CHAINS.heavy[0],
-    models: MODEL_CHAINS.heavy,
-    useCase: 'workflow',
-    streaming: false
-  }
-};
 
 // ============================================================================
 // SYSTEM PROMPTS
@@ -398,8 +332,6 @@ function validateConfig() {
 }
 
 module.exports = {
-  MODEL_CHAINS,
-  MODEL_ROUTING,
   SYSTEM_PROMPTS,
   config,
   validateConfig,
