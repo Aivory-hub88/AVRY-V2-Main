@@ -23,10 +23,10 @@ const PROCESSES = {
   mkt_content: ['Making and posting marketing content: captions, product photos and descriptions, newsletters, social media.', ''],
   cs_ticket_triage: ['Answering and sorting customer questions, complaints and chats.', 'Questions only about where an order is are cs_order_status.'],
   cs_order_status: ['Customers asking when an order is ready, shipped or arriving; sending tracking numbers and progress updates.', ''],
-  ops_order_entry: ['Taking incoming orders from chat, marketplaces, phone or email and putting them into one system.', 'Retyping other papers is x_data_entry.'],
+  ops_order_entry: ['Taking incoming orders for goods from chat, marketplaces, phone or email and putting them into one system.', 'Retyping other papers is x_data_entry; booking rooms, places or time slots is x_scheduling.'],
   ops_inventory: ['Knowing what is in stock: counts, shortages, overstock, expiry dates, when to reorder.', ''],
   ops_purchasing: ['Ordering goods or materials from suppliers: purchase requests, purchase orders, comparing supplier prices.', 'Paying the supplier is fin_payables.'],
-  ops_dispatch: ['Delivery: routes, drivers, assigning shipments, proof of delivery.', ''],
+  ops_dispatch: ['Delivering goods: routes, drivers, assigning shipments, proof of delivery.', 'Visits by technicians or crews are x_scheduling.'],
   ops_production_planning: ['Planning production: which job runs on which machine or line, and when.', ''],
   hr_recruiting: ['Finding and screening applicants, arranging interviews, constantly refilling roles.', ''],
   hr_attendance_payroll: ['Attendance, shifts worked, overtime and calculating pay from them.', ''],
@@ -37,7 +37,7 @@ const PROCESSES = {
   x_data_entry: ['Retyping or copying information from paper, photos, scans or another file or system.', ''],
   x_approvals: ['Waiting for an internal approval or signature before work or spending can go on.', 'Contracts with outside parties are x_contracts.'],
   x_email_triage: ['Sorting, forwarding and answering a crowded shared email inbox.', 'Chat messages from customers are cs_ticket_triage.'],
-  x_scheduling: ['Appointments, bookings and staff or crew schedules: planning them, changes, cancellations, reminders.', 'Production schedules are ops_production_planning.'],
+  x_scheduling: ['Appointments, bookings, technician visits and staff or crew schedules: planning them, changes, cancellations, late arrivals, reminders.', 'Production schedules are ops_production_planning.'],
   x_contracts: ['Drafting, tracking, renewing and signing contracts and agreements with outside parties.', ''],
 };
 
@@ -54,16 +54,18 @@ Processes:
 ${Object.entries(PROCESSES).map(([id, [covers, not]]) => `- ${id}: ${covers}${not ? ` ${not}` : ''}`).join('\n')}
 
 Return ONLY this JSON object:
-{"matches": [{"processId": "<id from the list>", "source": "pain_points" or "manual_processes", "quote": "<copied text>", "hoursQuote": "<copied text>" or null}]}
+{"lines": [{"source": "pain_points" or "manual_processes", "quote": "<copied text>", "processId": "<id from the list>" or null}], "hours": [{"quote": "<copied text>", "line": "<copied text>", "processId": "<id used in lines>" or null}]}
 
 Rules:
-1. Match what the person says takes work, goes wrong or is done by hand. Go by meaning, not by keywords.
-2. One line can describe two processes when it names two separate jobs. Do not add a second process for the same job just because it is related.
-3. Every process at most once. If both answers describe it, use pain_points.
-4. "quote" is copied character for character from that answer: the shortest full phrase that shows the process. Never translate, correct or join separate parts.
-5. "hoursQuote" is copied character for character from pain_point_hours: the one part that gives this process its hours, including the number. People often name the hours with words from the other answer: a part that names the manual work behind this process counts, even when your quote is from pain_points. Use null when no part clearly belongs to it. Never use the same part twice; give it to the process it describes best.
-6. Leave out anything that already works well or is already automated.
-7. Judge every line on its own, whatever the type of business. Leave out a line only when the problem itself is one no process covers, such as a machine breaking down, prices going up, the weather or changing regulations. Never stretch a process to fit. If no line fits, return an empty list.`;
+1. "lines" goes through EVERY line of pain_points and then of manual_processes, in order, and judges each one on its own, whatever the type of business. Match what the person says takes work, goes wrong or is done by hand. Go by meaning, not by keywords.
+2. "quote" is copied character for character from that answer: the shortest full phrase that shows the process. Never translate, correct or join separate parts.
+3. A manual line is often the hand work behind one of the problems. Then give it the SAME processId as that problem, not a process of its own.
+4. A line that names two separate jobs gets two entries. Do not add a second process for the same job just because it is related.
+5. processId is null only when the problem itself is one no process covers, such as a machine breaking down, prices going up, the weather or changing regulations, or when the line says it already works well or is automated. Never stretch a process to fit.
+6. "hours" lists EVERY part of pain_point_hours that names an amount of time, one entry per amount, in order.
+   - "quote": the whole part, copied character for character: its label, the number, and anything like "per day", "a month", "3 people" or "each".
+   - "line": first find the line in pain_points or manual_processes that this part talks about, and copy it. The part may use other words, or name the manual work behind a problem instead of the problem itself.
+   - "processId": the process you gave that line. Use null only when the part is a total for several problems, or its line has no process.`;
 
 const clip = (v) => (Array.isArray(v) ? v.join('\n') : typeof v === 'string' ? v : '').slice(0, MAX_ANSWER_CHARS);
 
@@ -87,19 +89,24 @@ function parseJsonLoose(s) {
   try { return JSON.parse(m[0]); } catch { return null; }
 }
 
-/** Reply -> matches of the agreed shape. Null when the reply is not usable at all (an empty list is usable). */
+/** Reply -> one match per process, from pain_points where possible. Null when the reply is not usable at all (an empty list is usable). */
 function readMatches(reply) {
   const obj = parseJsonLoose(reply);
-  if (!obj || !Array.isArray(obj.matches)) return null;
+  if (!obj || !Array.isArray(obj.lines)) return null;
+  // The model lists the hours separately, so that it has to place every one of them; here they join their process.
+  const hoursOf = new Map();
+  for (const h of Array.isArray(obj.hours) ? obj.hours.slice(0, MAX_MATCHES) : []) {
+    if (!h || typeof h.quote !== 'string' || !h.quote.trim() || h.quote.length > MAX_QUOTE_CHARS) continue;
+    if (typeof h.processId === 'string' && !hoursOf.has(h.processId)) hoursOf.set(h.processId, h.quote);
+  }
   const seen = new Set();
   const out = [];
-  for (const m of obj.matches) {
+  for (const m of [...obj.lines].sort((a, b) => SOURCES.indexOf(a?.source) - SOURCES.indexOf(b?.source))) {
     if (!m || typeof m !== 'object' || out.length === MAX_MATCHES) continue;
     if (!Object.hasOwn(PROCESSES, m.processId) || seen.has(m.processId) || !SOURCES.includes(m.source)) continue;
     if (typeof m.quote !== 'string' || !m.quote.trim() || m.quote.length > MAX_QUOTE_CHARS) continue;
     seen.add(m.processId);
-    const hours = typeof m.hoursQuote === 'string' && m.hoursQuote.trim() && m.hoursQuote.length <= MAX_QUOTE_CHARS ? m.hoursQuote : null;
-    out.push({ processId: m.processId, source: m.source, quote: m.quote, hoursQuote: hours });
+    out.push({ processId: m.processId, source: m.source, quote: m.quote, hoursQuote: hoursOf.get(m.processId) ?? null });
   }
   return out;
 }
@@ -115,7 +122,7 @@ async function callModel(system, user, { apiKey, timeoutMs, onUsage }) {
       model: processModel(),
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       stream: false,
-      max_tokens: 1500,
+      max_tokens: 2500,
       temperature: 0,
       reasoning: { enabled: false },
       response_format: { type: 'json_object' },

@@ -22,7 +22,7 @@ if (!keyFile) {
 const apiKey = readFileSync(keyFile, 'utf8').trim()
 const runs = Number(arg('runs', 1))
 const budget = Number(arg('budget', 0.25))
-const sets = arg('only', 'cases,holdout,holdout-2,holdout-3,holdout-4').split(',')
+const sets = arg('only', 'cases,holdout,holdout-2,holdout-3,holdout-4,holdout-5,holdout-6').split(',')
 
 const jobs = sets.flatMap((set) =>
   readFileSync(path.join(here, `${set}.jsonl`), 'utf8').trim().split('\n')
