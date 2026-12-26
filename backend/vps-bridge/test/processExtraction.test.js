@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const px = require('../lib/processExtraction');
 
 const ok = { processId: 'fin_invoicing', source: 'pain_points', quote: 'Penagihan manual', hoursQuote: 'penagihan 12 jam' };
-const reply = (matches) => JSON.stringify({ matches });
+const hours = [{ quote: 'penagihan 12 jam', line: 'Penagihan manual', processId: 'fin_invoicing' }];
+const reply = (lines, h = hours) => JSON.stringify({ lines, hours: h });
 
 test('readMatches keeps the agreed shape and nothing else', () => {
   assert.deepEqual(px.readMatches(reply([{ ...ok, savings: 99, title: 'x' }])), [ok]);
@@ -17,11 +18,24 @@ test('readMatches drops unknown ids, bad sources, empty quotes and repeats', () 
   const bad = [{ ...ok, processId: 'fin_magic' }, { ...ok, processId: 'constructor' }, { ...ok, source: 'email' }, { ...ok, quote: ' ' }, null, 'x'];
   assert.deepEqual(px.readMatches(reply(bad)), []);
   assert.equal(px.readMatches(reply([ok, { ...ok, quote: 'lagi' }])).length, 1);
-  assert.equal(px.readMatches(reply([{ ...ok, hoursQuote: 12 }]))[0].hoursQuote, null);
+});
+
+test('hours join the process they were given to, once', () => {
+  const two = [ok, { ...ok, processId: 'x_reporting', quote: 'Laporan' }];
+  const h = (list) => px.readMatches(reply(two, list)).map((m) => m.hoursQuote);
+  assert.deepEqual(h(hours), ['penagihan 12 jam', null]);
+  assert.deepEqual(h([{ quote: 'total 30 jam', processId: null }, null, { quote: 5, processId: 'fin_invoicing' }, { quote: 'laporan 3 jam', processId: 'x_reporting' }]), [null, 'laporan 3 jam']);
+  assert.deepEqual(h([...hours, { quote: 'lagi 4 jam', processId: 'fin_invoicing' }]), ['penagihan 12 jam', null]);
+  assert.deepEqual(h('none'), [null, null]);
+});
+
+test('a problem and the manual work behind it become one match, quoted from the problem', () => {
+  const manual = { ...ok, source: 'manual_processes', quote: 'Ketik invoice' };
+  assert.deepEqual(px.readMatches(reply([manual, ok, { source: 'pain_points', quote: 'Mesin rusak', processId: null }])), [ok]);
 });
 
 test('an unusable reply is an error, not an empty result', async () => {
-  for (const r of ['', 'sorry', '[]', '{"matches":"none"}']) {
+  for (const r of ['', 'sorry', '[]', '{"lines":"none"}']) {
     await assert.rejects(px.extractProcesses({ pain_points: 'x y z' }, { call: async () => r }), /unusable/);
   }
 });

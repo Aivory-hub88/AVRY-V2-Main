@@ -1,0 +1,3317 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "cost": 0.0227014247,
+ "results": [
+  {
+   "set": "cases",
+   "id": "dd-01",
+   "run": 0,
+   "cost": 0.0006249,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Penagihan ke pelanggan masih manual",
+     "hoursQuote": "Penagihan 12 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Pembayaran masuk dicocokkan satu per satu dengan mutasi bank",
+     "hoursQuote": "cocokkan mutasi 8 jam"
+    }
+   ],
+   "ms": 4412
+  },
+  {
+   "set": "cases",
+   "id": "dd-01",
+   "run": 1,
+   "cost": 0.000139704,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Penagihan ke pelanggan masih manual",
+     "hoursQuote": "Penagihan 12 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Pembayaran masuk dicocokkan satu per satu dengan mutasi bank",
+     "hoursQuote": "cocokkan mutasi 8 jam"
+    }
+   ],
+   "ms": 4717
+  },
+  {
+   "set": "cases",
+   "id": "dd-02",
+   "run": 0,
+   "cost": 0.000253748,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Stok bahan baku sering habis tanpa ketahuan",
+     "hoursQuote": "stok 10 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Rekap penjualan tiap cabang dikirim lewat foto WA",
+     "hoursQuote": "rekap 14 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Kepala cabang foto buku catatan, admin ketik ulang ke Sheets",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 5681
+  },
+  {
+   "set": "cases",
+   "id": "dd-02",
+   "run": 1,
+   "cost": 0.00029017,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Stok bahan baku sering habis tanpa ketahuan",
+     "hoursQuote": "stok 10 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Rekap penjualan tiap cabang dikirim lewat foto WA",
+     "hoursQuote": "rekap 14 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Kepala cabang foto buku catatan, admin ketik ulang ke Sheets",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 4508
+  },
+  {
+   "set": "cases",
+   "id": "dd-03",
+   "run": 0,
+   "cost": 0.0003996,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pasien sering lupa jadwal kontrol",
+     "hoursQuote": null
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Admin kewalahan balas WA soal jam praktik dan harga",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 914
+  },
+  {
+   "set": "cases",
+   "id": "dd-03",
+   "run": 1,
+   "cost": 0.00022095,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pasien sering lupa jadwal kontrol",
+     "hoursQuote": null
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Admin kewalahan balas WA soal jam praktik dan harga",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1171
+  },
+  {
+   "set": "cases",
+   "id": "dd-04",
+   "run": 0,
+   "cost": 0.00011163,
+   "matches": [
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli terus tanya resi dan status pengiriman",
+     "hoursQuote": "tanya resi ~9 jam"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Pesanan dari Shopee dan Tokopedia diinput ulang ke Excel",
+     "hoursQuote": "input pesanan ~11 jam"
+    }
+   ],
+   "ms": 1513
+  },
+  {
+   "set": "cases",
+   "id": "dd-04",
+   "run": 1,
+   "cost": 0.00028657,
+   "matches": [
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli terus tanya resi dan status pengiriman",
+     "hoursQuote": "tanya resi ~9 jam"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Pesanan dari Shopee dan Tokopedia diinput ulang ke Excel",
+     "hoursQuote": "input pesanan ~11 jam"
+    }
+   ],
+   "ms": 1105
+  },
+  {
+   "set": "cases",
+   "id": "dd-05",
+   "run": 0,
+   "cost": 0.000374595,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Bikin proposal lama, tiap klien mulai dari nol",
+     "hoursQuote": "proposal 15 jam"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Leads dari Instagram sering telat di-follow up",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1259
+  },
+  {
+   "set": "cases",
+   "id": "dd-05",
+   "run": 1,
+   "cost": 0.0002124752,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Bikin proposal lama, tiap klien mulai dari nol",
+     "hoursQuote": "proposal 15 jam"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Leads dari Instagram sering telat di-follow up",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1098
+  },
+  {
+   "set": "cases",
+   "id": "dd-06",
+   "run": 0,
+   "cost": 0.000348828,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Permintaan pembelian bahan nunggu tanda tangan direktur berhari-hari",
+     "hoursQuote": "approval PO 6 jam"
+    },
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Jadwal produksi berubah terus dan nggak semua orang tahu",
+     "hoursQuote": "jadwal produksi 10 jam"
+    },
+    {
+     "processId": "ops_purchasing",
+     "source": "manual_processes",
+     "quote": "PO diketik manual, disetujui lewat kertas",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1641
+  },
+  {
+   "set": "cases",
+   "id": "dd-06",
+   "run": 1,
+   "cost": 0.00026064,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Permintaan pembelian bahan nunggu tanda tangan direktur berhari-hari",
+     "hoursQuote": "approval PO 6 jam"
+    },
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Jadwal produksi berubah terus dan nggak semua orang tahu",
+     "hoursQuote": "jadwal produksi 10 jam"
+    },
+    {
+     "processId": "ops_purchasing",
+     "source": "manual_processes",
+     "quote": "PO diketik manual, disetujui lewat kertas",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1468
+  },
+  {
+   "set": "cases",
+   "id": "dd-07",
+   "run": 0,
+   "cost": 0.00030033,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Rekap absen dan lembur 300 orang tiap bulan bikin gajian telat",
+     "hoursQuote": "rekap absen 20 jam"
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Seleksi CV masih dibaca satu-satu",
+     "hoursQuote": "seleksi CV 12 jam"
+    }
+   ],
+   "ms": 871
+  },
+  {
+   "set": "cases",
+   "id": "dd-07",
+   "run": 1,
+   "cost": 0.00030033,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Rekap absen dan lembur 300 orang tiap bulan bikin gajian telat",
+     "hoursQuote": "rekap absen 20 jam"
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Seleksi CV masih dibaca satu-satu",
+     "hoursQuote": "seleksi CV 12 jam"
+    }
+   ],
+   "ms": 1233
+  },
+  {
+   "set": "cases",
+   "id": "dd-08",
+   "run": 0,
+   "cost": 0.0006306,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Dispatcher atur rute dan sopir lewat grup WA",
+     "hoursQuote": "atur rute 18 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Bukti kirim sering hilang jadi tagihan ke klien tertunda",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Foto surat jalan dikumpulkan lalu diketik buat invoice",
+     "hoursQuote": "surat jalan 9 jam"
+    }
+   ],
+   "ms": 1068
+  },
+  {
+   "set": "cases",
+   "id": "dd-08",
+   "run": 1,
+   "cost": 0.00028683,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Dispatcher atur rute dan sopir lewat grup WA",
+     "hoursQuote": "atur rute 18 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Bukti kirim sering hilang jadi tagihan ke klien tertunda",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Foto surat jalan dikumpulkan lalu diketik buat invoice",
+     "hoursQuote": "surat jalan 9 jam"
+    }
+   ],
+   "ms": 1245
+  },
+  {
+   "set": "cases",
+   "id": "dd-09",
+   "run": 0,
+   "cost": 0.00013631,
+   "matches": [
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Tagihan supplier numpuk dan sering telat bayar",
+     "hoursQuote": "bayar supplier 7 jam"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "pain_points",
+     "quote": "Reimburse mandor pakai nota kertas",
+     "hoursQuote": "reimburse 5 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Input nota dan kuitansi ke Excel tiap Jumat",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1732
+  },
+  {
+   "set": "cases",
+   "id": "dd-09",
+   "run": 1,
+   "cost": 0.000133874,
+   "matches": [
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Tagihan supplier numpuk dan sering telat bayar",
+     "hoursQuote": "bayar supplier 7 jam"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "pain_points",
+     "quote": "Reimburse mandor pakai nota kertas",
+     "hoursQuote": "reimburse 5 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Input nota dan kuitansi ke Excel tiap Jumat",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 943
+  },
+  {
+   "set": "cases",
+   "id": "dd-10",
+   "run": 0,
+   "cost": 0.00029685,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "SPP sering telat dibayar, admin capek nagih lewat WA",
+     "hoursQuote": "nagih SPP 6 jam"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Calon murid yang tanya-tanya nggak ditindaklanjuti",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Cek transferan orang tua murid satu per satu",
+     "hoursQuote": "cek transferan 4 jam"
+    }
+   ],
+   "ms": 1152
+  },
+  {
+   "set": "cases",
+   "id": "dd-10",
+   "run": 1,
+   "cost": 0.000150926,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "SPP sering telat dibayar, admin capek nagih lewat WA",
+     "hoursQuote": "nagih SPP 6 jam"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Calon murid yang tanya-tanya nggak ditindaklanjuti",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Cek transferan orang tua murid satu per satu",
+     "hoursQuote": "cek transferan 4 jam"
+    }
+   ],
+   "ms": 1355
+  },
+  {
+   "set": "cases",
+   "id": "dd-11",
+   "run": 0,
+   "cost": 0.00012231,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Feedback pelanggan tersebar di WA, email, dan Notion",
+     "hoursQuote": null
+    },
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Status proyek harus ditanya satu-satu tiap Senin",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 922
+  },
+  {
+   "set": "cases",
+   "id": "dd-11",
+   "run": 1,
+   "cost": 0.000153594,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Feedback pelanggan tersebar di WA, email, dan Notion",
+     "hoursQuote": null
+    },
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Status proyek harus ditanya satu-satu tiap Senin",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1123
+  },
+  {
+   "set": "cases",
+   "id": "dd-12",
+   "run": 0,
+   "cost": 0.00009083,
+   "matches": [
+    {
+     "processId": "fin_tax_docs",
+     "source": "pain_points",
+     "quote": "yang berat itu bikin faktur pajak klien",
+     "hoursQuote": "faktur pajak 10 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Ketik ulang angka dari scan ke aplikasi pajak",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 953
+  },
+  {
+   "set": "cases",
+   "id": "dd-12",
+   "run": 1,
+   "cost": 0.00012411,
+   "matches": [
+    {
+     "processId": "fin_tax_docs",
+     "source": "pain_points",
+     "quote": "yang berat itu bikin faktur pajak klien",
+     "hoursQuote": "faktur pajak 10 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Ketik ulang angka dari scan ke aplikasi pajak",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1032
+  },
+  {
+   "set": "cases",
+   "id": "dd-13",
+   "run": 0,
+   "cost": 0.00012976,
+   "matches": [
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Donatur minta laporan dampak yang beda-beda formatnya",
+     "hoursQuote": "laporan donatur 8 jam"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Relawan baru bingung karena nggak ada panduan",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1009
+  },
+  {
+   "set": "cases",
+   "id": "dd-13",
+   "run": 1,
+   "cost": 0.0001092576,
+   "matches": [
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Donatur minta laporan dampak yang beda-beda formatnya",
+     "hoursQuote": "laporan donatur 8 jam"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Relawan baru bingung karena nggak ada panduan",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1409
+  },
+  {
+   "set": "cases",
+   "id": "dd-14",
+   "run": 0,
+   "cost": 0.000091521,
+   "matches": [
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Catat jumlah telur di papan tulis lalu disalin ke buku",
+     "hoursQuote": "catat telur 5 jam"
+    }
+   ],
+   "ms": 1147
+  },
+  {
+   "set": "cases",
+   "id": "dd-14",
+   "run": 1,
+   "cost": 0.000622125,
+   "matches": [
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Catat jumlah telur di papan tulis lalu disalin ke buku",
+     "hoursQuote": "catat telur 5 jam"
+    }
+   ],
+   "ms": 572
+  },
+  {
+   "set": "cases",
+   "id": "dd-15",
+   "run": 0,
+   "cost": 0.0005367,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Pelanggan nunggu lama buat dapat harga cetak",
+     "hoursQuote": "hitung harga 6 jam"
+    }
+   ],
+   "ms": 672
+  },
+  {
+   "set": "cases",
+   "id": "dd-15",
+   "run": 1,
+   "cost": 0.000093364,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Pelanggan nunggu lama buat dapat harga cetak",
+     "hoursQuote": "hitung harga 6 jam"
+    }
+   ],
+   "ms": 1166
+  },
+  {
+   "set": "cases",
+   "id": "dd-16",
+   "run": 0,
+   "cost": 0.000065818,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Chasing unpaid invoices takes forever",
+     "hoursQuote": "chasing invoices 10 hrs"
+    },
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "We re-key supplier bills into the accounting system",
+     "hoursQuote": "supplier bills 5 hrs"
+    }
+   ],
+   "ms": 1816
+  },
+  {
+   "set": "cases",
+   "id": "dd-16",
+   "run": 1,
+   "cost": 0.00013081,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Chasing unpaid invoices takes forever",
+     "hoursQuote": "chasing invoices 10 hrs"
+    },
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "We re-key supplier bills into the accounting system",
+     "hoursQuote": "supplier bills 5 hrs"
+    }
+   ],
+   "ms": 774
+  },
+  {
+   "set": "holdout",
+   "id": "ho-01",
+   "run": 0,
+   "cost": 0.000144944,
+   "matches": [
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Klien korporat minta kontrak tahunan dan revisinya bolak-balik",
+     "hoursQuote": "kontrak 4 jam"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Orderan harian masuk lewat WA pribadi tiga orang",
+     "hoursQuote": "orderan 14 jam"
+    }
+   ],
+   "ms": 1636
+  },
+  {
+   "set": "holdout",
+   "id": "ho-01",
+   "run": 1,
+   "cost": 0.0001338576,
+   "matches": [
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Klien korporat minta kontrak tahunan dan revisinya bolak-balik",
+     "hoursQuote": "kontrak 4 jam"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Orderan harian masuk lewat WA pribadi tiga orang",
+     "hoursQuote": "orderan 14 jam"
+    }
+   ],
+   "ms": 1715
+  },
+  {
+   "set": "holdout",
+   "id": "ho-02",
+   "run": 0,
+   "cost": 0.0001324176,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Jamaah nanya hal yang sama terus soal visa dan jadwal",
+     "hoursQuote": "jawab jamaah 12 jam"
+    },
+    {
+     "processId": "x_email_triage",
+     "source": "pain_points",
+     "quote": "Email dari maskapai dan hotel kelewat karena kebanyakan",
+     "hoursQuote": "email 6 jam"
+    }
+   ],
+   "ms": 1603
+  },
+  {
+   "set": "holdout",
+   "id": "ho-02",
+   "run": 1,
+   "cost": 0.00013991,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Jamaah nanya hal yang sama terus soal visa dan jadwal",
+     "hoursQuote": "jawab jamaah 12 jam"
+    },
+    {
+     "processId": "x_email_triage",
+     "source": "pain_points",
+     "quote": "Email dari maskapai dan hotel kelewat karena kebanyakan",
+     "hoursQuote": "email 6 jam"
+    }
+   ],
+   "ms": 1169
+  },
+  {
+   "set": "holdout",
+   "id": "ho-03",
+   "run": 0,
+   "cost": 0.000063148,
+   "matches": [
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Nggak sempat bikin materi promosi buat IG dan TikTok",
+     "hoursQuote": "materi promosi 16 jam"
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Komplain produk rusak telat dijawab",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 976
+  },
+  {
+   "set": "holdout",
+   "id": "ho-03",
+   "run": 1,
+   "cost": 0.00012956,
+   "matches": [
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Nggak sempat bikin materi promosi buat IG dan TikTok",
+     "hoursQuote": "materi promosi 16 jam"
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Komplain produk rusak telat dijawab",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1717
+  },
+  {
+   "set": "holdout",
+   "id": "ho-04",
+   "run": 0,
+   "cost": 0.000060308,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Sparepart yang dicari pelanggan sering kosong",
+     "hoursQuote": "sparepart 9 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pelanggan datang tanpa booking jadi antre panjang",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 862
+  },
+  {
+   "set": "holdout",
+   "id": "ho-04",
+   "run": 1,
+   "cost": 0.0001445028,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Sparepart yang dicari pelanggan sering kosong",
+     "hoursQuote": "sparepart 9 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pelanggan datang tanpa booking jadi antre panjang",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 5312
+  },
+  {
+   "set": "holdout",
+   "id": "ho-05",
+   "run": 0,
+   "cost": 0.000102132,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Uang sewa bulanan sering molor dan harus diingatkan terus",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Bingung siapa yang sudah transfer",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 990
+  },
+  {
+   "set": "holdout",
+   "id": "ho-05",
+   "run": 1,
+   "cost": 0.00015669,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Uang sewa bulanan sering molor dan harus diingatkan terus",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Bingung siapa yang sudah transfer",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1081
+  },
+  {
+   "set": "holdout",
+   "id": "ho-06",
+   "run": 0,
+   "cost": 0.00013101,
+   "matches": [
+    {
+     "processId": "fin_tax_docs",
+     "source": "pain_points",
+     "quote": "Berkas SPT klien datang mepet dan berantakan",
+     "hoursQuote": "SPT 25 jam/bulan"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat perikatan jasa harus diperpanjang manual tiap tahun",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Pindahkan angka dari PDF bank ke Excel",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 927
+  },
+  {
+   "set": "holdout",
+   "id": "ho-06",
+   "run": 1,
+   "cost": 0.000257912,
+   "matches": [
+    {
+     "processId": "fin_tax_docs",
+     "source": "pain_points",
+     "quote": "Berkas SPT klien datang mepet dan berantakan",
+     "hoursQuote": "SPT 25 jam/bulan"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat perikatan jasa harus diperpanjang manual tiap tahun",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Pindahkan angka dari PDF bank ke Excel",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1107
+  },
+  {
+   "set": "holdout",
+   "id": "ho-07",
+   "run": 0,
+   "cost": 0.0002041728,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Jam lembur operator dihitung ulang tiap minggu karena salah terus",
+     "hoursQuote": "lembur 15 jam"
+    },
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Line jahit nganggur karena urutan kerja telat dikasih tahu",
+     "hoursQuote": "urutan kerja 9 jam"
+    }
+   ],
+   "ms": 3890
+  },
+  {
+   "set": "holdout",
+   "id": "ho-07",
+   "run": 1,
+   "cost": 0.0001406976,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Jam lembur operator dihitung ulang tiap minggu karena salah terus",
+     "hoursQuote": "lembur 15 jam"
+    },
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Line jahit nganggur karena urutan kerja telat dikasih tahu",
+     "hoursQuote": "urutan kerja 9 jam"
+    }
+   ],
+   "ms": 1175
+  },
+  {
+   "set": "holdout",
+   "id": "ho-08",
+   "run": 0,
+   "cost": 0.000125256,
+   "matches": [
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Ratusan CV masuk tiap buka lowongan",
+     "hoursQuote": "CV 10 jam"
+    },
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Tidak tahu fitur mana yang paling diminta pengguna",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1968
+  },
+  {
+   "set": "holdout",
+   "id": "ho-08",
+   "run": 1,
+   "cost": 0.00012626,
+   "matches": [
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Ratusan CV masuk tiap buka lowongan",
+     "hoursQuote": "CV 10 jam"
+    },
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Tidak tahu fitur mana yang paling diminta pengguna",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1266
+  },
+  {
+   "set": "holdout",
+   "id": "ho-09",
+   "run": 0,
+   "cost": 0.000061228,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Utang pelanggan langganan cuma dicatat di buku",
+     "hoursQuote": null
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Nanya ongkir dan ketersediaan barang lewat telepon seharian",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "manual_processes",
+     "quote": "Nulis bon pakai tangan",
+     "hoursQuote": "bon 7 jam"
+    }
+   ],
+   "ms": 1138
+  },
+  {
+   "set": "holdout",
+   "id": "ho-09",
+   "run": 1,
+   "cost": 0.0000871584,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Utang pelanggan langganan cuma dicatat di buku",
+     "hoursQuote": null
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Nanya ongkir dan ketersediaan barang lewat telepon seharian",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "manual_processes",
+     "quote": "Nulis bon pakai tangan",
+     "hoursQuote": "bon 7 jam"
+    }
+   ],
+   "ms": 1559
+  },
+  {
+   "set": "holdout",
+   "id": "ho-10",
+   "run": 0,
+   "cost": 0.000118484,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Technicians get double booked every week",
+     "hoursQuote": "double booking 6 hrs"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Management waits days for numbers from each branch",
+     "hoursQuote": "branch numbers 8 hrs"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Copying branch figures into one deck",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 874
+  },
+  {
+   "set": "holdout",
+   "id": "ho-10",
+   "run": 1,
+   "cost": 0.00012961,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Technicians get double booked every week",
+     "hoursQuote": "double booking 6 hrs"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Management waits days for numbers from each branch",
+     "hoursQuote": "branch numbers 8 hrs"
+    }
+   ],
+   "ms": 1721
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-01",
+   "run": 0,
+   "cost": 0.000063828,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Baju pelanggan ketuker dan mereka marah-marah di WA",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Setoran tiap outlet nggak pernah pas sama catatan",
+     "hoursQuote": "setoran 10 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Kasir tulis nota tangan, malamnya disalin admin",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1382
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-01",
+   "run": 1,
+   "cost": 0.00026468,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Baju pelanggan ketuker dan mereka marah-marah di WA",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Setoran tiap outlet nggak pernah pas sama catatan",
+     "hoursQuote": "setoran 10 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Kasir tulis nota tangan, malamnya disalin admin",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 896
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-02",
+   "run": 0,
+   "cost": 0.000075608,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Tiap ada yang minta penawaran harus bikin rincian biaya dari awal",
+     "hoursQuote": "rincian biaya 12 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Pembayaran termin klien suka telat",
+     "hoursQuote": "termin 3 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "manual_processes",
+     "quote": "Nyusun rundown dan bagi tugas ke kru lewat grup",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1157
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-02",
+   "run": 1,
+   "cost": 0.00014146,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Tiap ada yang minta penawaran harus bikin rincian biaya dari awal",
+     "hoursQuote": "rincian biaya 12 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Pembayaran termin klien suka telat",
+     "hoursQuote": "termin 3 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "manual_processes",
+     "quote": "Nyusun rundown dan bagi tugas ke kru lewat grup",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1514
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-03",
+   "run": 0,
+   "cost": 0.000179469,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Obat mendekati tanggal kedaluwarsa baru ketahuan pas sudah lewat",
+     "hoursQuote": "cek obat 8 jam"
+    },
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Pesan ke PBF masih telepon satu-satu",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1457
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-03",
+   "run": 1,
+   "cost": 0.000110804,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Obat mendekati tanggal kedaluwarsa baru ketahuan pas sudah lewat",
+     "hoursQuote": "cek obat 8 jam"
+    },
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Pesan ke PBF masih telepon satu-satu",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1204
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-04",
+   "run": 0,
+   "cost": 0.0001298976,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Banyak yang sudah isi form tapi nggak pernah dihubungi lagi",
+     "hoursQuote": "hubungi yang isi form 9 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Nasabah lupa bayar premi",
+     "hoursQuote": "premi 5 jam"
+    }
+   ],
+   "ms": 1211
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-04",
+   "run": 1,
+   "cost": 0.000073188,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Banyak yang sudah isi form tapi nggak pernah dihubungi lagi",
+     "hoursQuote": "hubungi yang isi form 9 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Nasabah lupa bayar premi",
+     "hoursQuote": "premi 5 jam"
+    }
+   ],
+   "ms": 2165
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-05",
+   "run": 0,
+   "cost": 0.000128416,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Satpam yang tukar jaga nggak tercatat, akhir bulan ribut soal bayaran",
+     "hoursQuote": null
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Turnover tinggi jadi terus-terusan cari orang",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Gabung catatan jaga dari 20 pos",
+     "hoursQuote": "catatan jaga 18 jam"
+    }
+   ],
+   "ms": 1276
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-05",
+   "run": 1,
+   "cost": 0.000134122,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Satpam yang tukar jaga nggak tercatat, akhir bulan ribut soal bayaran",
+     "hoursQuote": null
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Turnover tinggi jadi terus-terusan cari orang",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Gabung catatan jaga dari 20 pos",
+     "hoursQuote": "catatan jaga 18 jam"
+    }
+   ],
+   "ms": 1959
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-06",
+   "run": 0,
+   "cost": 0.000062678,
+   "matches": [
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli luar negeri tanya terus kapan barangnya selesai dan dikirim",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Dokumen ekspor sering salah ketik",
+     "hoursQuote": "dokumen ekspor 14 jam"
+    }
+   ],
+   "ms": 1240
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-06",
+   "run": 1,
+   "cost": 0.000114404,
+   "matches": [
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli luar negeri tanya terus kapan barangnya selesai dan dikirim",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Dokumen ekspor sering salah ketik",
+     "hoursQuote": "dokumen ekspor 14 jam"
+    }
+   ],
+   "ms": 888
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-07",
+   "run": 0,
+   "cost": 0.00012971,
+   "matches": [
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Revisi klien tercecer di chat, tim ngerjain versi yang salah",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Izin direksi buat tiap pengeluaran lama",
+     "hoursQuote": "izin 3 jam"
+    }
+   ],
+   "ms": 1044
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-07",
+   "run": 1,
+   "cost": 0.00009643,
+   "matches": [
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Revisi klien tercecer di chat, tim ngerjain versi yang salah",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Izin direksi buat tiap pengeluaran lama",
+     "hoursQuote": "izin 3 jam"
+    }
+   ],
+   "ms": 986
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-08",
+   "run": 0,
+   "cost": 0.00022305,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Customers cancel last minute and nobody updates the crew",
+     "hoursQuote": "texting crews 10 hrs"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "We forget to bill for extra hours",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1205
+  },
+  {
+   "set": "holdout-2",
+   "id": "h2-08",
+   "run": 1,
+   "cost": 0.000100854,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Customers cancel last minute and nobody updates the crew",
+     "hoursQuote": "texting crews 10 hrs"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "We forget to bill for extra hours",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 943
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-01",
+   "run": 0,
+   "cost": 0.00014281,
+   "matches": [
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Tiap hari mikirin mau posting apa, sering bolong berhari-hari",
+     "hoursQuote": "posting 14 jam"
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Banyak yang DM nanya cocok buat kulit apa, baru kebales besoknya",
+     "hoursQuote": "DM 9 jam"
+    }
+   ],
+   "ms": 1311
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-01",
+   "run": 1,
+   "cost": 0.00010953,
+   "matches": [
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Tiap hari mikirin mau posting apa, sering bolong berhari-hari",
+     "hoursQuote": "posting 14 jam"
+    },
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Banyak yang DM nanya cocok buat kulit apa, baru kebales besoknya",
+     "hoursQuote": "DM 9 jam"
+    }
+   ],
+   "ms": 1241
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-02",
+   "run": 0,
+   "cost": 0.00012506,
+   "matches": [
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Perjanjian sewa tenant sering lewat masa berlakunya tanpa ada yang sadar",
+     "hoursQuote": "ngecek map 6 jam"
+    }
+   ],
+   "ms": 1177
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-02",
+   "run": 1,
+   "cost": 0.00009178,
+   "matches": [
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Perjanjian sewa tenant sering lewat masa berlakunya tanpa ada yang sadar",
+     "hoursQuote": "ngecek map 6 jam"
+    }
+   ],
+   "ms": 1696
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-03",
+   "run": 0,
+   "cost": 0.0002148978,
+   "matches": [
+    {
+     "processId": "x_email_triage",
+     "source": "pain_points",
+     "quote": "Our info@ inbox gets 200 messages a day and nobody knows who should answer what",
+     "hoursQuote": "inbox 15 hours"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "We spend ages putting together a price for each custom trip",
+     "hoursQuote": "custom trip pricing 12 hours"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Copying passport details from photos into the airline site",
+     "hoursQuote": "passports 5 hours"
+    }
+   ],
+   "ms": 3216
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-03",
+   "run": 1,
+   "cost": 0.00014651,
+   "matches": [
+    {
+     "processId": "x_email_triage",
+     "source": "pain_points",
+     "quote": "Our info@ inbox gets 200 messages a day and nobody knows who should answer what",
+     "hoursQuote": "inbox 15 hours"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "We spend ages putting together a price for each custom trip",
+     "hoursQuote": "custom trip pricing 12 hours"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Copying passport details from photos into the airline site",
+     "hoursQuote": "passports 5 hours"
+    }
+   ],
+   "ms": 1280
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-04",
+   "run": 0,
+   "cost": 0.000087648,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Orang booking tapi nggak datang",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Nulis kartu pasien di kertas",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1184
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-04",
+   "run": 1,
+   "cost": 0.000029784,
+   "matches": [],
+   "ms": 631
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-05",
+   "run": 0,
+   "cost": 0.0001508976,
+   "matches": [
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Mesin jahit sering nganggur sementara order lain numpuk karena nggak ada urutannya",
+     "hoursQuote": "urutan order 8 jam"
+    },
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Tukang borongan protes hitungan upahnya beda",
+     "hoursQuote": "hitungan upah 16 jam"
+    }
+   ],
+   "ms": 1695
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-05",
+   "run": 1,
+   "cost": 0.000167435,
+   "matches": [
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Mesin jahit sering nganggur sementara order lain numpuk karena nggak ada urutannya",
+     "hoursQuote": "urutan order 8 jam"
+    },
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Tukang borongan protes hitungan upahnya beda",
+     "hoursQuote": "hitungan upah 16 jam"
+    }
+   ],
+   "ms": 1748
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-06",
+   "run": 0,
+   "cost": 0.000162672,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Pengajuan pinjaman nunggu tiga pengurus tanda tangan, bisa seminggu",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Laporan ke anggota tiap bulan selalu mepet",
+     "hoursQuote": "laporan anggota 7 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Buku kas dibandingkan dengan rekening koran pakai kalkulator",
+     "hoursQuote": "buku kas 11 jam"
+    }
+   ],
+   "ms": 1879
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-06",
+   "run": 1,
+   "cost": 0.00007246,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Pengajuan pinjaman nunggu tiga pengurus tanda tangan, bisa seminggu",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Laporan ke anggota tiap bulan selalu mepet",
+     "hoursQuote": "laporan anggota 7 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Buku kas dibandingkan dengan rekening koran pakai kalkulator",
+     "hoursQuote": "buku kas 11 jam"
+    }
+   ],
+   "ms": 1763
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-07",
+   "run": 0,
+   "cost": 0.000141604,
+   "matches": [
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Hop suppliers get paid late because their paperwork sits on someone's desk",
+     "hoursQuote": "supplier paperwork 5 hrs"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Every new bartender takes two weeks to get up to speed",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "manual_processes",
+     "quote": "Bar orders come by text, phone and Instagram and get written on a whiteboard",
+     "hoursQuote": "orders 10 hrs"
+    }
+   ],
+   "ms": 1036
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-07",
+   "run": 1,
+   "cost": 0.00012522,
+   "matches": [
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Hop suppliers get paid late because their paperwork sits on someone's desk",
+     "hoursQuote": "supplier paperwork 5 hrs"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Every new bartender takes two weeks to get up to speed",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "manual_processes",
+     "quote": "Bar orders come by text, phone and Instagram and get written on a whiteboard",
+     "hoursQuote": "orders 10 hrs"
+    }
+   ],
+   "ms": 1394
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-08",
+   "run": 0,
+   "cost": 0.00011591,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Review di Play Store ribuan, nggak kebaca mana yang penting",
+     "hoursQuote": null
+    },
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Desainer dan programmer sering nggak tahu siapa ngerjain apa",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1175
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-08",
+   "run": 1,
+   "cost": 0.000074944,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Review di Play Store ribuan, nggak kebaca mana yang penting",
+     "hoursQuote": null
+    },
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Desainer dan programmer sering nggak tahu siapa ngerjain apa",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 677
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-09",
+   "run": 0,
+   "cost": 0.000076718,
+   "matches": [
+    {
+     "processId": "fin_expense",
+     "source": "pain_points",
+     "quote": "Bon bensin dan tol sales numpuk, digantinya lama",
+     "hoursQuote": "bon 6 jam per minggu"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Kenalan dari pameran cuma jadi tumpukan kartu nama",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_tax_docs",
+     "source": "manual_processes",
+     "quote": "Bikin faktur pajak satu-satu tiap akhir bulan",
+     "hoursQuote": "faktur pajak 40 jam per bulan"
+    }
+   ],
+   "ms": 1927
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-09",
+   "run": 1,
+   "cost": 0.00014271,
+   "matches": [
+    {
+     "processId": "fin_expense",
+     "source": "pain_points",
+     "quote": "Bon bensin dan tol sales numpuk, digantinya lama",
+     "hoursQuote": "bon 6 jam per minggu"
+    },
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Kenalan dari pameran cuma jadi tumpukan kartu nama",
+     "hoursQuote": null
+    },
+    {
+     "processId": "fin_tax_docs",
+     "source": "manual_processes",
+     "quote": "Bikin faktur pajak satu-satu tiap akhir bulan",
+     "hoursQuote": "faktur pajak 40 jam per bulan"
+    }
+   ],
+   "ms": 1206
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-10",
+   "run": 0,
+   "cost": 0.000104829,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Antar galon muter-muter, sopir balik lagi ke daerah yang sama",
+     "hoursQuote": "antar galon 13 jam"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "manual_processes",
+     "quote": "Pelanggan nelpon nanya galonnya udah jalan belum",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1434
+  },
+  {
+   "set": "holdout-3",
+   "id": "h3-10",
+   "run": 1,
+   "cost": 0.000058438,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Antar galon muter-muter, sopir balik lagi ke daerah yang sama",
+     "hoursQuote": "antar galon 13 jam"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "manual_processes",
+     "quote": "Pelanggan nelpon nanya galonnya udah jalan belum",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 955
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-01",
+   "run": 0,
+   "cost": 0.000142324,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Pemilik nanya kabar kucingnya tiap jam lewat chat",
+     "hoursQuote": "chat pemilik 12 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Kamar suka dobel dipesan waktu lebaran",
+     "hoursQuote": "kalender dinding 5 jam"
+    }
+   ],
+   "ms": 1437
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-01",
+   "run": 1,
+   "cost": 0.00013981,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Pemilik nanya kabar kucingnya tiap jam lewat chat",
+     "hoursQuote": "chat pemilik 12 jam"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Kamar suka dobel dipesan waktu lebaran",
+     "hoursQuote": "kalender dinding 5 jam"
+    }
+   ],
+   "ms": 2637
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-02",
+   "run": 0,
+   "cost": 0.0000944976,
+   "matches": [
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Pakan sering telat dipesan ke pabrik",
+     "hoursQuote": "telepon pabrik 6 jam"
+    }
+   ],
+   "ms": 2065
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-02",
+   "run": 1,
+   "cost": 0.00012331,
+   "matches": [
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Pakan sering telat dipesan ke pabrik",
+     "hoursQuote": "telepon pabrik 6 jam"
+    }
+   ],
+   "ms": 2518
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-03",
+   "run": 0,
+   "cost": 0.000067608,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Parents pay whenever they feel like it and I hate asking",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Teachers swap lessons without telling the office",
+     "hoursQuote": "swapped lessons 6 hours"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Going through the bank app to see which parents have paid",
+     "hoursQuote": "bank app 4 hours"
+    }
+   ],
+   "ms": 1563
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-03",
+   "run": 1,
+   "cost": 0.00037852836,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Parents pay whenever they feel like it and I hate asking",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Teachers swap lessons without telling the office",
+     "hoursQuote": "swapped lessons 6 hours"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Going through the bank app to see which parents have paid",
+     "hoursQuote": "bank app 4 hours"
+    }
+   ],
+   "ms": 1509
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-04",
+   "run": 0,
+   "cost": 0.0001268976,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Barang di gudang beda sama catatan",
+     "hoursQuote": "hitung semen besi 9 jam"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Tukang minta harga borongan, jawabnya lama",
+     "hoursQuote": "harga borongan 7 jam"
+    }
+   ],
+   "ms": 1389
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-04",
+   "run": 1,
+   "cost": 0.00013101,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Barang di gudang beda sama catatan",
+     "hoursQuote": "hitung semen besi 9 jam"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Tukang minta harga borongan, jawabnya lama",
+     "hoursQuote": "harga borongan 7 jam"
+    }
+   ],
+   "ms": 1574
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-05",
+   "run": 0,
+   "cost": 0.0001616628,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Brand sudah tertarik tapi kami lupa kabari lagi",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat kerja sama tiap model beda-beda dan suka hilang",
+     "hoursQuote": null
+    },
+    {
+     "processId": "mkt_content",
+     "source": "manual_processes",
+     "quote": "Rapikan foto dan bikin postingan portofolio",
+     "hoursQuote": "postingan portofolio 10 jam"
+    }
+   ],
+   "ms": 2078
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-05",
+   "run": 1,
+   "cost": 0.000121284,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Brand sudah tertarik tapi kami lupa kabari lagi",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat kerja sama tiap model beda-beda dan suka hilang",
+     "hoursQuote": null
+    },
+    {
+     "processId": "mkt_content",
+     "source": "manual_processes",
+     "quote": "Rapikan foto dan bikin postingan portofolio",
+     "hoursQuote": "postingan portofolio 10 jam"
+    }
+   ],
+   "ms": 3015
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-06",
+   "run": 0,
+   "cost": 0.0000906576,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "The director has to sign every purchase and he travels all the time",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Typing serial numbers from delivery slips into a spreadsheet",
+     "hoursQuote": "typing serial numbers 11 hrs/week"
+    }
+   ],
+   "ms": 1873
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-06",
+   "run": 1,
+   "cost": 0.000093545,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "The director has to sign every purchase and he travels all the time",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Typing serial numbers from delivery slips into a spreadsheet",
+     "hoursQuote": "typing serial numbers 11 hrs/week"
+    }
+   ],
+   "ms": 1340
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-07",
+   "run": 0,
+   "cost": 0.00013596,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Lembur dihitung ulang tiap gajian karena absennya di kertas",
+     "hoursQuote": "lembur 20 jam"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Anak baru bingung mau ngapain di minggu pertama",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Kurir setor surat jalan lecek, kadang hilang",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1354
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-07",
+   "run": 1,
+   "cost": 0.000130654,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Lembur dihitung ulang tiap gajian karena absennya di kertas",
+     "hoursQuote": "lembur 20 jam"
+    },
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "Anak baru bingung mau ngapain di minggu pertama",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Kurir setor surat jalan lecek, kadang hilang",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1042
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-08",
+   "run": 0,
+   "cost": 0.000114274,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Permintaan fitur tersebar di WA, email, dan rapat",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Bos minta angka pemakaian tiap Senin pagi",
+     "hoursQuote": "gabung data 8 jam"
+    }
+   ],
+   "ms": 1049
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-08",
+   "run": 1,
+   "cost": 0.00012956,
+   "matches": [
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Permintaan fitur tersebar di WA, email, dan rapat",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Bos minta angka pemakaian tiap Senin pagi",
+     "hoursQuote": "gabung data 8 jam"
+    }
+   ],
+   "ms": 970
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-09",
+   "run": 0,
+   "cost": 0.00011771,
+   "matches": [
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Pesanan berubah lewat telepon dan dapur nggak tahu",
+     "hoursQuote": "pesanan berubah 9 jam"
+    }
+   ],
+   "ms": 1096
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-09",
+   "run": 1,
+   "cost": 0.000048278,
+   "matches": [
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Pesanan berubah lewat telepon dan dapur nggak tahu",
+     "hoursQuote": "pesanan berubah 9 jam"
+    }
+   ],
+   "ms": 1094
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-10",
+   "run": 0,
+   "cost": 0.000081288,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Riders cross the whole city twice because jobs are handed out at random",
+     "hoursQuote": "handing out jobs 15 hrs"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Shops call asking where their parcel is",
+     "hoursQuote": "calls 10 hrs"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "manual_processes",
+     "quote": "Riders keep petrol receipts in their pockets and we sort them out monthly",
+     "hoursQuote": "receipts 26 hours per month"
+    }
+   ],
+   "ms": 1317
+  },
+  {
+   "set": "holdout-4",
+   "id": "h4-10",
+   "run": 1,
+   "cost": 0.0001464576,
+   "matches": [
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Riders cross the whole city twice because jobs are handed out at random",
+     "hoursQuote": "handing out jobs 15 hrs"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Shops call asking where their parcel is",
+     "hoursQuote": "calls 10 hrs"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "manual_processes",
+     "quote": "Riders keep petrol receipts in their pockets and we sort them out monthly",
+     "hoursQuote": "receipts 26 hours per month"
+    }
+   ],
+   "ms": 1434
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-01",
+   "run": 0,
+   "cost": 0.000127194,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Teknisi sering dobel jadwal",
+     "hoursQuote": "atur teknisi 3 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Pelanggan lama bayar",
+     "hoursQuote": "telepon yang nunggak 5 jam"
+    }
+   ],
+   "ms": 1026
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-01",
+   "run": 1,
+   "cost": 0.0001192176,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Teknisi sering dobel jadwal",
+     "hoursQuote": "atur teknisi 3 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Pelanggan lama bayar",
+     "hoursQuote": "telepon yang nunggak 5 jam"
+    }
+   ],
+   "ms": 1395
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-02",
+   "run": 0,
+   "cost": 0.0000942984,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Stok di toko dan di marketplace beda",
+     "hoursQuote": "hitung rak 2 jam sehari"
+    },
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Caption dan foto produk telat terus",
+     "hoursQuote": "bikin konten 6-8 jam"
+    }
+   ],
+   "ms": 1372
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-02",
+   "run": 1,
+   "cost": 0.00013111,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "Stok di toko dan di marketplace beda",
+     "hoursQuote": "hitung rak 2 jam sehari"
+    },
+    {
+     "processId": "mkt_content",
+     "source": "pain_points",
+     "quote": "Caption dan foto produk telat terus",
+     "hoursQuote": "bikin konten 6-8 jam"
+    }
+   ],
+   "ms": 907
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-03",
+   "run": 0,
+   "cost": 0.000130344,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Staff hours never match what we pay them",
+     "hoursQuote": "timesheets: 3 people, 4 hours each"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Clients ask for a price and wait days",
+     "hoursQuote": "quotes 5 hours"
+    }
+   ],
+   "ms": 1833
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-03",
+   "run": 1,
+   "cost": 0.000069188,
+   "matches": [
+    {
+     "processId": "hr_attendance_payroll",
+     "source": "pain_points",
+     "quote": "Staff hours never match what we pay them",
+     "hoursQuote": "timesheets: 3 people, 4 hours each"
+    },
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Clients ask for a price and wait days",
+     "hoursQuote": "quotes 5 hours"
+    }
+   ],
+   "ms": 1464
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-04",
+   "run": 0,
+   "cost": 0.00014236,
+   "matches": [
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Vendor kain telat kirim karena pesannya mepet",
+     "hoursQuote": "pesan kain 4 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Laporan bulanan buat owner selalu telat",
+     "hoursQuote": "laporan 13 jam per bulan"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Salin angka dari nota ke Excel",
+     "hoursQuote": "salin nota 9 jam"
+    }
+   ],
+   "ms": 1348
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-04",
+   "run": 1,
+   "cost": 0.000170252,
+   "matches": [
+    {
+     "processId": "ops_purchasing",
+     "source": "pain_points",
+     "quote": "Vendor kain telat kirim karena pesannya mepet",
+     "hoursQuote": "pesan kain 4 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "pain_points",
+     "quote": "Laporan bulanan buat owner selalu telat",
+     "hoursQuote": "laporan 13 jam per bulan"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "manual_processes",
+     "quote": "Salin angka dari nota ke Excel",
+     "hoursQuote": "salin nota 9 jam"
+    }
+   ],
+   "ms": 1848
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-05",
+   "run": 0,
+   "cost": 0.00013545442,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pasien lupa jadwal kontrol",
+     "hoursQuote": "kirim WA 30 menit per hari"
+    }
+   ],
+   "ms": 1046
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-05",
+   "run": 1,
+   "cost": 0.000143253,
+   "matches": [
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Pasien lupa jadwal kontrol",
+     "hoursQuote": "kirim WA 30 menit per hari"
+    }
+   ],
+   "ms": 919
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-06",
+   "run": 0,
+   "cost": 0.000097054,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Damaged items are billed late or never",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Drivers get the wrong address",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1033
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-06",
+   "run": 1,
+   "cost": 0.000097054,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Damaged items are billed late or never",
+     "hoursQuote": null
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "pain_points",
+     "quote": "Drivers get the wrong address",
+     "hoursQuote": null
+    }
+   ],
+   "ms": 1188
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-07",
+   "run": 0,
+   "cost": 0.00013481,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Calon murid nanya terus hilang",
+     "hoursQuote": "calon murid sejam sehari"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Guru ganti jadwal mendadak",
+     "hoursQuote": "ganti jadwal dua jam"
+    }
+   ],
+   "ms": 1187
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-07",
+   "run": 1,
+   "cost": 0.00010153,
+   "matches": [
+    {
+     "processId": "sales_lead_followup",
+     "source": "pain_points",
+     "quote": "Calon murid nanya terus hilang",
+     "hoursQuote": "calon murid sejam sehari"
+    },
+    {
+     "processId": "x_scheduling",
+     "source": "pain_points",
+     "quote": "Guru ganti jadwal mendadak",
+     "hoursQuote": "ganti jadwal dua jam"
+    }
+   ],
+   "ms": 1096
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-08",
+   "run": 0,
+   "cost": 0.00014536,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Komplain toko nggak ada yang pegang",
+     "hoursQuote": "komplain 3 jam"
+    },
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Tagihan dari pabrik kelewat jatuh tempo",
+     "hoursQuote": "tagihan pabrik 2 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Cocokkan mutasi bank sama faktur",
+     "hoursQuote": "mutasi bank 6 jam"
+    }
+   ],
+   "ms": 1322
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-08",
+   "run": 1,
+   "cost": 0.00011208,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Komplain toko nggak ada yang pegang",
+     "hoursQuote": "komplain 3 jam"
+    },
+    {
+     "processId": "fin_payables",
+     "source": "pain_points",
+     "quote": "Tagihan dari pabrik kelewat jatuh tempo",
+     "hoursQuote": "tagihan pabrik 2 jam"
+    },
+    {
+     "processId": "fin_reconciliation",
+     "source": "manual_processes",
+     "quote": "Cocokkan mutasi bank sama faktur",
+     "hoursQuote": "mutasi bank 6 jam"
+    }
+   ],
+   "ms": 1141
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-09",
+   "run": 0,
+   "cost": 0.000122874,
+   "matches": [
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Nobody knows which drawing version is final",
+     "hoursQuote": "drawing versions 4h"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Permits and agreements expire unnoticed",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_email_triage",
+     "source": "manual_processes",
+     "quote": "Checking the shared inbox and forwarding emails",
+     "hoursQuote": "inbox 1.5h a day"
+    }
+   ],
+   "ms": 816
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-09",
+   "run": 1,
+   "cost": 0.0001156176,
+   "matches": [
+    {
+     "processId": "prod_project_tracking",
+     "source": "pain_points",
+     "quote": "Nobody knows which drawing version is final",
+     "hoursQuote": "drawing versions 4h"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Permits and agreements expire unnoticed",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_email_triage",
+     "source": "manual_processes",
+     "quote": "Checking the shared inbox and forwarding emails",
+     "hoursQuote": "inbox 1.5h a day"
+    }
+   ],
+   "ms": 1192
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-10",
+   "run": 0,
+   "cost": 0.0001198176,
+   "matches": [
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Karyawan keluar masuk terus",
+     "hoursQuote": "cari karyawan 5 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Tiap cabang kirim rekap lewat foto",
+     "hoursQuote": "ketik rekap 4 orang masing-masing 2 jam"
+    }
+   ],
+   "ms": 1340
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-10",
+   "run": 1,
+   "cost": 0.000068148,
+   "matches": [
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Karyawan keluar masuk terus",
+     "hoursQuote": "cari karyawan 5 jam"
+    },
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Tiap cabang kirim rekap lewat foto",
+     "hoursQuote": "ketik rekap 4 orang masing-masing 2 jam"
+    }
+   ],
+   "ms": 2013
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-11",
+   "run": 0,
+   "cost": 0.0000900984,
+   "matches": [
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Machines sit idle because jobs are not lined up",
+     "hoursQuote": "planning jobs 6 hours"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "manual_processes",
+     "quote": "Customers phone to ask if their table is ready",
+     "hoursQuote": "phone calls 3 times a week 2 hours"
+    }
+   ],
+   "ms": 1189
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-11",
+   "run": 1,
+   "cost": 0.000133686,
+   "matches": [
+    {
+     "processId": "ops_production_planning",
+     "source": "pain_points",
+     "quote": "Machines sit idle because jobs are not lined up",
+     "hoursQuote": "planning jobs 6 hours"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "manual_processes",
+     "quote": "Customers phone to ask if their table is ready",
+     "hoursQuote": "phone calls 3 times a week 2 hours"
+    }
+   ],
+   "ms": 1184
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-12",
+   "run": 0,
+   "cost": 0.000161004,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Berkas nunggu tanda tangan pimpinan berhari-hari",
+     "hoursQuote": "nunggu tanda tangan 4 jam"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Bikin draft perjanjian dari nol",
+     "hoursQuote": "draft 10 jam"
+    },
+    {
+     "processId": "fin_tax_docs",
+     "source": "manual_processes",
+     "quote": "Susun bukti potong pajak",
+     "hoursQuote": "pajak 8 jam sebulan"
+    }
+   ],
+   "ms": 924
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-12",
+   "run": 1,
+   "cost": 0.000081608,
+   "matches": [
+    {
+     "processId": "x_approvals",
+     "source": "pain_points",
+     "quote": "Berkas nunggu tanda tangan pimpinan berhari-hari",
+     "hoursQuote": "nunggu tanda tangan 4 jam"
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Bikin draft perjanjian dari nol",
+     "hoursQuote": "draft 10 jam"
+    },
+    {
+     "processId": "fin_tax_docs",
+     "source": "manual_processes",
+     "quote": "Susun bukti potong pajak",
+     "hoursQuote": "pajak 8 jam sebulan"
+    }
+   ],
+   "ms": 1587
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-13",
+   "run": 0,
+   "cost": 0.0000581688,
+   "matches": [
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Order dari tiga marketplace dicatat manual",
+     "hoursQuote": "order 2-3 jam per hari"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli tanya resi terus",
+     "hoursQuote": "resi 1 jam per hari"
+    }
+   ],
+   "ms": 1623
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-13",
+   "run": 1,
+   "cost": 0.0001382628,
+   "matches": [
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Order dari tiga marketplace dicatat manual",
+     "hoursQuote": "order 2-3 jam per hari"
+    },
+    {
+     "processId": "cs_order_status",
+     "source": "pain_points",
+     "quote": "Pembeli tanya resi terus",
+     "hoursQuote": "resi 1 jam per hari"
+    }
+   ],
+   "ms": 1741
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-14",
+   "run": 0,
+   "cost": 0.0001268976,
+   "matches": [
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "New trainers wait a week for access and training",
+     "hoursQuote": "onboarding trainers 3 hours"
+    },
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Members' suggestions get lost",
+     "hoursQuote": "suggestions 1 hour"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "manual_processes",
+     "quote": "Sorting receipts for petty cash",
+     "hoursQuote": "receipts 45 minutes"
+    }
+   ],
+   "ms": 1355
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-14",
+   "run": 1,
+   "cost": 0.0001053584,
+   "matches": [
+    {
+     "processId": "hr_onboarding",
+     "source": "pain_points",
+     "quote": "New trainers wait a week for access and training",
+     "hoursQuote": "onboarding trainers 3 hours"
+    },
+    {
+     "processId": "prod_feedback",
+     "source": "pain_points",
+     "quote": "Members' suggestions get lost",
+     "hoursQuote": "suggestions 1 hour"
+    },
+    {
+     "processId": "fin_expense",
+     "source": "manual_processes",
+     "quote": "Sorting receipts for petty cash",
+     "hoursQuote": "receipts 45 minutes"
+    }
+   ],
+   "ms": 1265
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-15",
+   "run": 0,
+   "cost": 0.0005253,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Penawaran harga lama jadinya",
+     "hoursQuote": "kalkulator 7 jam"
+    }
+   ],
+   "ms": 626
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-15",
+   "run": 1,
+   "cost": 0.0001212978,
+   "matches": [
+    {
+     "processId": "sales_quotation",
+     "source": "pain_points",
+     "quote": "Penawaran harga lama jadinya",
+     "hoursQuote": "kalkulator 7 jam"
+    }
+   ],
+   "ms": 2351
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-16",
+   "run": 0,
+   "cost": 0.0001356576,
+   "matches": [
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Dokumen jamaah diketik ulang dari KTP",
+     "hoursQuote": "KTP 6 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Cicilan jamaah susah dipantau",
+     "hoursQuote": "WA cicilan 4 jam"
+    }
+   ],
+   "ms": 2302
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-16",
+   "run": 1,
+   "cost": 0.00022444872,
+   "matches": [
+    {
+     "processId": "x_data_entry",
+     "source": "pain_points",
+     "quote": "Dokumen jamaah diketik ulang dari KTP",
+     "hoursQuote": "KTP 6 jam"
+    },
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Cicilan jamaah susah dipantau",
+     "hoursQuote": "WA cicilan 4 jam"
+    }
+   ],
+   "ms": 1875
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-17",
+   "run": 0,
+   "cost": 0.000154972,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "We run out of flour without noticing",
+     "hoursQuote": "flour not sure"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Stores change orders by text at midnight",
+     "hoursQuote": "texts 5 hrs"
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Driving routes are planned on paper",
+     "hoursQuote": "routes 1 hr every day"
+    }
+   ],
+   "ms": 1354
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-17",
+   "run": 1,
+   "cost": 0.0001059184,
+   "matches": [
+    {
+     "processId": "ops_inventory",
+     "source": "pain_points",
+     "quote": "We run out of flour without noticing",
+     "hoursQuote": "flour not sure"
+    },
+    {
+     "processId": "ops_order_entry",
+     "source": "pain_points",
+     "quote": "Stores change orders by text at midnight",
+     "hoursQuote": "texts 5 hrs"
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Driving routes are planned on paper",
+     "hoursQuote": "routes 1 hr every day"
+    }
+   ],
+   "ms": 1097
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-18",
+   "run": 0,
+   "cost": 0.000136078,
+   "matches": [
+    {
+     "processId": "cs_ticket_triage",
+     "source": "pain_points",
+     "quote": "Konsumen marah karena teknisi datang telat",
+     "hoursQuote": null
+    },
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat kontrak tahunan lupa diperpanjang",
+     "hoursQuote": "kontrak 1 jam"
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Atur rute teknisi di papan tulis",
+     "hoursQuote": "papan tulis 5 jam"
+    }
+   ],
+   "ms": 1117
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-18",
+   "run": 1,
+   "cost": 0.0000898184,
+   "matches": [
+    {
+     "processId": "x_contracts",
+     "source": "pain_points",
+     "quote": "Surat kontrak tahunan lupa diperpanjang",
+     "hoursQuote": "kontrak 1 jam"
+    },
+    {
+     "processId": "ops_dispatch",
+     "source": "manual_processes",
+     "quote": "Atur rute teknisi di papan tulis",
+     "hoursQuote": "papan tulis 5 jam"
+    }
+   ],
+   "ms": 992
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-19",
+   "run": 0,
+   "cost": 0.0000833784,
+   "matches": [
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Setoran anggota beda sama catatan kas",
+     "hoursQuote": "setoran 6 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "manual_processes",
+     "quote": "Bikin laporan rapat anggota",
+     "hoursQuote": "laporan rapat 2 jam"
+    }
+   ],
+   "ms": 1007
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-19",
+   "run": 1,
+   "cost": 0.000065996,
+   "matches": [
+    {
+     "processId": "fin_reconciliation",
+     "source": "pain_points",
+     "quote": "Setoran anggota beda sama catatan kas",
+     "hoursQuote": "setoran 6 jam"
+    },
+    {
+     "processId": "x_reporting",
+     "source": "manual_processes",
+     "quote": "Bikin laporan rapat anggota",
+     "hoursQuote": "laporan rapat 2 jam"
+    }
+   ],
+   "ms": 1532
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-20",
+   "run": 0,
+   "cost": 0.0000978576,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Invoices go out late every month",
+     "hoursQuote": "invoices 10 hours a month"
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Tutor applicants never hear back",
+     "hoursQuote": "applicants 2 hours"
+    }
+   ],
+   "ms": 1041
+  },
+  {
+   "set": "holdout-5",
+   "id": "h5-20",
+   "run": 1,
+   "cost": 0.00012351,
+   "matches": [
+    {
+     "processId": "fin_invoicing",
+     "source": "pain_points",
+     "quote": "Invoices go out late every month",
+     "hoursQuote": "invoices 10 hours a month"
+    },
+    {
+     "processId": "hr_recruiting",
+     "source": "pain_points",
+     "quote": "Tutor applicants never hear back",
+     "hoursQuote": "applicants 2 hours"
+    }
+   ],
+   "ms": 880
+  }
+ ]
+}
