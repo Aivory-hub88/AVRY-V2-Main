@@ -2448,6 +2448,10 @@ app.post('/diagnostics/run/async', async (req, res) => {
     return res.status(500).json({ error: true, message: 'Could not queue diagnostic. Please try again.' });
   }
 });
+// Which processes from the fixed library the client describes (ADR-027). Synchronous: one small call.
+app.post('/diagnostics/processes', require('./lib/processExtraction').createProcessesHandler({
+  keyFor: (req) => byokKeyOr(req, nextOpenRouterKey() || process.env.OPENROUTER_API_KEY),
+}));
 
 app.get('/diagnostics/result/:jobId', async (req, res) => {
   try {
